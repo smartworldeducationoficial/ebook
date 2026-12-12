@@ -172,6 +172,9 @@ td,th{border:2px solid var(--line);padding:6px 10px;text-align:left}th{backgroun
 .sb.danger{color:var(--bad);border-color:var(--bad)}
 .pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:800;background:var(--okb);color:var(--ok)}.pill.off{background:var(--badb);color:var(--bad)}
 .det{background:var(--mint2)}.det td{white-space:normal}
+.idle{position:fixed;inset:0;z-index:50;background:#0009;display:grid;place-items:center;padding:16px}
+.idle .lbox{text-align:center;align-items:center}
+.idle .cd{font:700 48px Fredoka,sans-serif;color:var(--org)}
 .nf{margin:6px 0 4px;gap:12px}
 .nrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;font-size:14px}
@@ -443,12 +446,39 @@ function login(){
   const u=$('#luser').value.trim().toLowerCase(),pw=$('#lpw').value;
   if(!u)return err('Escribe tu usuario.');if(!pw)return err('Escribe tu contraseña.');
   const btn=$('#lf .go');btn.disabled=true;btn.textContent='Un momento…';err('');
-  try{await auth.signInWithEmailAndPassword(u+'@'+DOM,pw)}
+  try{touch(true);await auth.signInWithEmailAndPassword(u+'@'+DOM,pw)}
   catch(x){btn.disabled=false;btn.textContent='Entrar';err(authErr(x))}
  });
 }
-function logout(){flush();auth.signOut()}
+function logout(){flush();hideIdle();try{localStorage.removeItem(LKEY)}catch(e){}auth.signOut()}
+
+/* ---------- cierre de sesión por inactividad ---------- */
+const IDLE_MIN=15;                       // minutos sin tocar nada antes de cerrar la sesión
+const IDLE_MS=IDLE_MIN*60000,WARN_MS=60000,LKEY='smartmat-actividad';
+let lastAct=Date.now(),lastSaved=0;
+function touch(force){lastAct=Date.now();if(force||lastAct-lastSaved>10000){lastSaved=lastAct;lsSet(LKEY,lastAct)}if($('#idle'))hideIdle()}
+['pointerdown','keydown','input','wheel','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{if(U)touch()},{passive:true,capture:true}));
+function hideIdle(){$('#idle')?.remove()}
+function showIdle(){
+ if($('#idle'))return;
+ const d=document.createElement('div');d.className='idle';d.id='idle';
+ d.innerHTML=`<div class="lbox" role="alertdialog" aria-labelledby="idt"><h1 id="idt">¿Sigues ahí?</h1><p style="margin:0">Tu sesión se cerrará en</p><div class="cd" id="icd">60</div><p style="margin:0">segundos. Tu progreso ya está guardado.</p><button class="go" type="button">Sigo aquí</button></div>`;
+ document.body.appendChild(d);flush();$('#idle .go').focus();
+}
+function idleOut(){flush();hideIdle();blockedMsg='Tu sesión se cerró porque no hubo actividad por '+IDLE_MIN+' minutos.';logout()}
+function idleCheck(){
+ if(!U)return;
+ const o=lsGet(LKEY);if(o>lastAct){lastAct=o;hideIdle()}   // actividad en otra pestaña
+ const gone=Date.now()-lastAct;
+ if(gone>=IDLE_MS)return idleOut();
+ if(gone>=IDLE_MS-WARN_MS){showIdle();const c=$('#icd');if(c)c.textContent=Math.ceil((IDLE_MS-gone)/1000)}
+}
+setInterval(idleCheck,1000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible')idleCheck()});
+
 auth.onAuthStateChanged(async user=>{
+ // si la página se cerró y se vuelve a abrir mucho después, la sesión ya venció
+ if(user){const l=lsGet(LKEY);if(!l||Date.now()-l>=IDLE_MS){blockedMsg='Tu sesión se cerró porque no hubo actividad por '+IDLE_MIN+' minutos.';try{localStorage.removeItem(LKEY)}catch(e){}return auth.signOut()}lastAct=l}
  const st=user&&await loadUser(user);
  if(st=='bloqueado'||st=='sinacceso'){U=null;blockedMsg=st=='bloqueado'?'Tu cuenta está bloqueada. Pide ayuda a tu maestro o maestra.':'Tu cuenta no está habilitada. Pide ayuda a tu maestro o maestra.';return auth.signOut()}
  if(!user){U=null;isAdmin=false;S={name:'',f:{},t:0}}
