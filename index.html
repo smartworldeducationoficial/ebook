@@ -144,19 +144,84 @@ td,th{border:2px solid var(--line);padding:6px 10px;text-align:left}th{backgroun
 .res.ok2{color:var(--ok)}.res .st{font-size:22px}
 .nav{display:flex;justify-content:space-between;gap:10px;padding:18px 0 30px}
 .foot{color:var(--mut);font-size:14px;padding:0 0 28px}
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;background:var(--teal);padding:24px 16px;position:relative;overflow:hidden}
+.lbox{position:relative;z-index:1;background:var(--card);color:var(--ink);border-radius:22px;padding:24px 22px;width:min(100%,400px);display:flex;flex-direction:column;gap:14px;box-shadow:0 12px 40px #0003}
+.lbox .brand{color:var(--navy)}.lbox .brand b{color:var(--org)}
+.lbox h1{font-size:30px;color:var(--tealT)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--mint2);border-radius:14px;padding:4px}
+.tabs button{border:0;background:none;border-radius:10px;min-height:42px;font-weight:800;color:var(--mut)}
+.tabs button[aria-selected=true]{background:var(--teal);color:#fff}
+.lbox form{display:flex;flex-direction:column;gap:12px}
+.lbox .go{width:100%}
+.lerr{color:var(--bad);font-weight:800;font-size:15px;min-height:1.3em;margin:0}
+.user{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+.user b{font:700 20px Fredoka,sans-serif}
+.outb{background:#ffffff26;color:#fff;border:2px solid #ffffff66;border-radius:12px;min-height:40px;padding:0 14px;font-weight:800}
+/* admin */
+.adm h2{font-size:clamp(24px,5vw,32px);margin:22px 0 6px;color:var(--tealT)}
+.kpis{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.kpi{background:var(--mint2);border-radius:14px;padding:10px 16px}.kpi b{display:block;font:700 26px Fredoka,sans-serif;color:var(--tealT)}
+.tscroll{overflow-x:auto;border:2px solid var(--line);border-radius:16px;margin-bottom:16px}
+.utab{width:100%;border-collapse:collapse;font-size:15px}
+.utab th,.utab td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle;white-space:nowrap}
+.utab th{background:var(--mint2);font-weight:800;color:var(--mut)}
+.utab tr:last-child td{border-bottom:0}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.sb{border:2px solid var(--line);background:var(--card);border-radius:10px;min-height:36px;padding:0 10px;font-weight:800;font-size:14px}
+.sb.danger{color:var(--bad);border-color:var(--bad)}
+.pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:800;background:var(--okb);color:var(--ok)}.pill.off{background:var(--badb);color:var(--bad)}
+.det{background:var(--mint2)}.det td{white-space:normal}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;font-size:14px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:520px){.vop{font-size:24px}.fh{margin-top:16px}}
 </style>
 </head>
 <body>
 <main id="app"><div class="wrap"><p>Cargando las fichas…</p></div></main>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const KEY='smartmat-tomo4-v1';
-let S={name:'',f:{}};
-try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const KEY='smartmat-tomo4-v1',DOM='smartmat.app',ADMIN='admin@smartmat.app';
+let isAdmin=false,blockedMsg='';
+const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+/* ---------- Firebase ---------- */
+firebase.initializeApp({
+ apiKey:"AIzaSyBbcoRrlFJOr52aHfRVCnWKKh0CjRtIFIE",
+ authDomain:"smartmat-735cd.firebaseapp.com",
+ projectId:"smartmat-735cd",
+ storageBucket:"smartmat-735cd.firebasestorage.app",
+ messagingSenderId:"397348560618",
+ appId:"1:397348560618:web:07b8e364e459be10c88193"
+});
+const auth=firebase.auth(),db=firebase.firestore();
+let U=null,S={name:'',f:{},t:0},pendName='',ready=false,pt=null;
+// el progreso se guarda como texto JSON porque Firestore no admite listas dentro de listas
+function push(){if(!U)return;db.collection('usuarios').doc(U).set({name:S.name,user:S.user||'',data:JSON.stringify(S.f),t:S.t||0},{merge:true}).catch(e=>console.warn('No se pudo guardar en Firebase',e))}
+const save=()=>{if(!U)return;S.t=Date.now();lsSet(KEY+':'+U,S);clearTimeout(pt);pt=setTimeout(()=>{pt=null;push()},1500)};
+const flush=()=>{if(pt){clearTimeout(pt);pt=null;push()}};
+window.addEventListener('pagehide',flush);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden')flush()});
+async function loadUser(user){
+ U=user.uid;isAdmin=user.email==ADMIN;const un=(user.email||'').split('@')[0];
+ S=Object.assign({name:'',f:{},t:0},lsGet(KEY+':'+U)||{});
+ S.user=un;S.name=user.displayName||pendName||S.name||un;
+ try{
+  const d=await db.collection('usuarios').doc(U).get();if(U!==user.uid)return;
+  if(d.exists){const r=d.data();if(r.bloqueado&&!isAdmin)return 'bloqueado';if(r.name)S.name=r.name;
+   if((r.t||0)>(S.t||0)){S.f=JSON.parse(r.data||'{}');S.t=r.t;lsSet(KEY+':'+U,S)}else if((S.t||0)>(r.t||0))push()}
+  else{
+   // la primera cuenta creada en este navegador hereda el progreso que había antes del login
+   const old=lsGet(KEY);if(old&&old.f&&!Object.keys(S.f).length&&!lsGet(KEY+':migrado')){S.f=old.f;lsSet(KEY+':migrado',1)}
+   S.t=Date.now();lsSet(KEY+':'+U,S);push();
+  }
+ }catch(e){console.warn('No se pudo leer de Firebase',e)}
+}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- piezas ---------- */
@@ -346,13 +411,64 @@ function home(){
  <div class="brand">Smart<b>Mat</b> Education</div>
  <h1>Matemáticas<br>Tomo 4</h1>
  <p>Números hasta 100, sumas y restas, primeras multiplicaciones, geometría y medida.</p>
- <div class="who"><span class="tag">7 años · 2.° grado</span><input id="nm" class="t" style="width:220px;background:#fff;color:#12322e;border-color:#fff" placeholder="Escribe tu nombre" value="${esc(S.name)}" aria-label="Tu nombre"></div>
+ <div class="who"><span class="tag">7 años · 2.° grado</span><span class="user">Hola, <b>${esc(S.name)}</b>${isAdmin?'<button type="button" class="outb" id="toadm">Panel admin</button>':''}<button type="button" class="outb" id="out">Cerrar sesión</button></span></div>
  <div class="prog"><b>${done} de 27 fichas · ${ts} ★</b><div class="pbar"><i style="width:${done/27*100}%"></i></div></div>
  </div></section>
  <div class="wrap"><div class="grid">${F.map((f,i)=>{const s=S.f[i+1]?.s||0;return `<button type="button" class="tile${s?' done':''}" data-go="${i+1}"><span class="num">${i+1}</span><span><b>${f.t}</b>${stars(s)}</span></button>`}).join('')}</div>
- <p class="foot">Tus respuestas se guardan solo en este dispositivo y navegador.</p></div>`;
- $('#nm').addEventListener('input',e=>{S.name=e.target.value;save()});
+ <p class="foot">Tus respuestas se guardan en tu cuenta: entra desde cualquier celular o computadora.</p></div>`;
 }
+function login(mode='in'){
+ cur=0;document.title='Iniciar sesión · SmartMat';const reg=mode=='up';
+ $('#app').innerHTML=`<section class="login"><div class="syms" aria-hidden="true">${[['+',8,12],['−',80,10],['×',88,62],['÷',10,70],['=',60,84]].map(([c,x,y])=>`<span style="left:${x}%;top:${y}%">${c}</span>`).join('')}</div>
+ <div class="lbox"><div class="brand">Smart<b>Mat</b> Education</div><h1>${reg?'Crear cuenta':'Iniciar sesión'}</h1>
+ <div class="tabs" role="tablist"><button type="button" role="tab" id="tin" aria-selected="${!reg}">Entrar</button><button type="button" role="tab" id="tup" aria-selected="${reg}">Crear cuenta</button></div>
+ <form id="lf" novalidate>
+  ${reg?`<label class="fl">Tu nombre<input class="t" id="lname" autocomplete="name" maxlength="30" placeholder="Ej. Sofía"></label>`:''}
+  <label class="fl">Usuario<input class="t" id="luser" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="24" required></label>
+  <label class="fl">Contraseña<input class="t" id="lpw" type="password" autocomplete="${reg?'new-password':'current-password'}" required></label>
+  ${reg?`<label class="fl">Repite la contraseña<input class="t" id="lpw2" type="password" autocomplete="new-password" required></label>`:''}
+  <p class="lerr" id="lerr" role="alert"></p>
+  <button class="go" type="submit">${reg?'Crear cuenta':'Entrar'}</button>
+ </form>
+ <p class="foot" style="padding:0;margin:0">Entra con tu cuenta desde cualquier celular o computadora.</p></div></section>`;
+ $('#tin').onclick=()=>login('in');$('#tup').onclick=()=>login('up');
+ $(reg?'#lname':'#luser').focus();
+ if(blockedMsg){$('#lerr').textContent=blockedMsg;blockedMsg=''}
+ $('#lf').addEventListener('submit',async e=>{
+  e.preventDefault();const err=m=>{$('#lerr').textContent=m};
+  const u=$('#luser').value.trim().toLowerCase(),pw=$('#lpw').value,email=u+'@'+DOM;
+  if(!/^[a-z0-9._-]{3,24}$/.test(u))return err('El usuario debe tener 3 a 24 letras o números, sin espacios.');
+  let nm='';
+  if(reg){
+   if(u=='admin')return err('Ese usuario está reservado. Elige otro.');
+   nm=$('#lname').value.trim();
+   if(!nm)return err('Escribe tu nombre.');
+   if(pw.length<6)return err('La contraseña debe tener al menos 6 caracteres.');
+   if(pw!==$('#lpw2').value)return err('Las contraseñas no coinciden.');
+  }else if(!pw)return err('Escribe tu contraseña.');
+  const btn=$('#lf .go'),txt=btn.textContent;btn.disabled=true;btn.textContent='Un momento…';err('');
+  try{
+   if(reg){pendName=nm;const cr=await auth.createUserWithEmailAndPassword(email,pw);await cr.user.updateProfile({displayName:nm}).catch(()=>{})}
+   else await auth.signInWithEmailAndPassword(email,pw);
+  }catch(x){
+   pendName='';btn.disabled=false;btn.textContent=txt;
+   const c=x.code||'';
+   err(c=='auth/email-already-in-use'?'Ese usuario ya existe. Elige otro o entra.'
+    :/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c)?'Usuario o contraseña incorrectos.'
+    :c=='auth/weak-password'?'La contraseña es muy débil. Usa al menos 6 caracteres.'
+    :c=='auth/too-many-requests'?'Demasiados intentos. Espera un momento y vuelve a probar.'
+    :c=='auth/network-request-failed'?'No hay conexión a internet.'
+    :c=='auth/operation-not-allowed'?'Falta activar "Correo electrónico/contraseña" en Firebase Authentication.'
+    :'No se pudo continuar ('+(c||x.message)+').');
+  }
+ });
+}
+function logout(){flush();auth.signOut()}
+auth.onAuthStateChanged(async user=>{
+ if(user&&await loadUser(user)=='bloqueado'){U=null;blockedMsg='Tu cuenta está bloqueada. Pide ayuda a tu maestro o maestra.';return auth.signOut()}
+ if(!user){U=null;isAdmin=false;S={name:'',f:{},t:0}}
+ ready=true;route();
+});
 function ficha(n){
  cur=n;const f=F[n-1];document.title=`Ficha ${n} · ${f.t}`;
  $('#app').innerHTML=`<header class="top"><div class="wrap"><button class="back" data-go="0">← Fichas</button><span class="brand">Smart<b>Mat</b> · Tomo 4</span></div></header>
@@ -380,6 +496,9 @@ let selChip=null,drag=null;
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;
  if(t.dataset.go!=null){const g=+t.dataset.go;location.hash=g?'ficha-'+g:'inicio';return}
+ if(t.id=='out')return logout();
+ if(t.id=='toadm'){location.hash='admin';return}
+ if(t.dataset.adm)return admAct(t);
  if(t.id=='chk')return check();
  if(t.id=='clr'){fields().forEach(el=>{clearMarks(el);if(el.matches('input,select'))el.value='';else if(el.dataset.k=='clk')setV(el,'12:00');else if(el.dataset.k=='ord'){setV(el,'')}else if(el.dataset.k=='paint')setV(el,'');else if(el.dataset.k=='bars')setV(el,'');else if(el.dataset.k=='drop'){el.dataset.v='';el.textContent=''}else if(el.dataset.k=='ch'){setV(el,'')}else setV(el,'')});$('#res').textContent='';store();return}
  const p=t.parentElement;
@@ -403,7 +522,49 @@ document.addEventListener('pointermove',e=>{if(!drag)return;
 const endDrag=e=>{if(!drag)return;if(drag.moved){drag.g.remove();$$('.drop.hov').forEach(d=>d.classList.remove('hov'));const d=e.clientX!=null&&document.elementFromPoint(e.clientX,e.clientY)?.closest('.drop');if(d){setV(d,drag.c.dataset.w);clearMarks(d);store()}const dd=drag;setTimeout(()=>{if(drag===dd)drag=null},0)}else drag=null};
 document.addEventListener('pointerup',endDrag);document.addEventListener('pointercancel',endDrag);
 
-function route(){const m=location.hash.match(/^#ficha-(\d+)$/),n=m?+m[1]:0;if(n>=1&&n<=27)ficha(n);else home()}
+/* ---------- panel de administrador ---------- */
+let AU=[],openDet=null;
+const fdate=t=>t?new Date(t).toLocaleString('es',{dateStyle:'medium',timeStyle:'short'}):'—';
+const uf=u=>{try{return JSON.parse(u.data||'{}')}catch(e){return {}}};
+async function admin(){
+ cur=0;document.title='Panel de administrador · SmartMat';
+ $('#app').innerHTML=`<header class="top"><div class="wrap"><button class="back" data-go="0">← Fichas</button><span class="brand">Smart<b>Mat</b> · Admin</span><button class="sb" id="out">Cerrar sesión</button></div></header>
+ <div class="wrap adm"><h2>Panel de administrador</h2><p class="ins" id="amsg">Cargando estudiantes…</p><div id="abody"></div></div>`;
+ try{
+  const q=await db.collection('usuarios').get();
+  AU=q.docs.map(d=>({id:d.id,...d.data()})).filter(u=>u.user!=='admin').sort((a,b)=>(b.t||0)-(a.t||0));
+ }catch(e){$('#amsg').textContent='No se pudo leer la lista de estudiantes. Revisa que las reglas de Firestore incluyan el permiso de administrador. ('+(e.code||e.message)+')';return}
+ drawAdmin();
+}
+function drawAdmin(){
+ if(!$('#abody'))return;
+ const rows=AU.map(u=>{const f=uf(u),done=Object.values(f).filter(x=>x.s).length,st=Object.values(f).reduce((s,x)=>s+(x.s||0),0);u._d=done;u._s=st;return u});
+ const tot=rows.reduce((s,u)=>s+u._s,0),act=rows.filter(u=>!u.bloqueado).length;
+ $('#amsg').textContent='Aquí ves a todos los estudiantes, su progreso y puedes administrar sus cuentas.';
+ $('#abody').innerHTML=`<div class="kpis"><div class="kpi"><b>${rows.length}</b>estudiantes</div><div class="kpi"><b>${act}</b>activos</div><div class="kpi"><b>${tot} ★</b>estrellas en total</div></div>
+ <div class="row" style="margin-bottom:12px"><button class="sb" data-adm="reload">↻ Actualizar</button></div>
+ ${rows.length?`<div class="tscroll"><table class="utab"><thead><tr><th>Nombre</th><th>Usuario</th><th>Fichas</th><th>Estrellas</th><th>Última actividad</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>
+ ${rows.map(u=>`<tr><td><b>${esc(u.name||'—')}</b></td><td>${esc(u.user||'—')}</td><td>${u._d} / 27</td><td>${u._s} ★</td><td>${fdate(u.t)}</td>
+  <td><span class="pill${u.bloqueado?' off':''}">${u.bloqueado?'Bloqueado':'Activo'}</span></td>
+  <td><div class="acts"><button class="sb" data-adm="ver" data-id="${u.id}">${openDet==u.id?'Ocultar':'Ver'}</button><button class="sb" data-adm="nombre" data-id="${u.id}">Renombrar</button><button class="sb" data-adm="reset" data-id="${u.id}">Reiniciar</button><button class="sb" data-adm="bloq" data-id="${u.id}">${u.bloqueado?'Desbloquear':'Bloquear'}</button><button class="sb danger" data-adm="borrar" data-id="${u.id}">Borrar</button></div></td></tr>
+  ${openDet==u.id?`<tr class="det"><td colspan="7"><div class="fgrid">${F.map((x,i)=>`<span>${i+1}. ${x.t} ${stars(uf(u)[i+1]?.s||0)}</span>`).join('')}</div></td></tr>`:''}`).join('')}
+ </tbody></table></div>`:'<p class="note">Todavía no hay estudiantes registrados.</p>'}
+ <p class="foot">Para borrar por completo una cuenta (y liberar su usuario) ve a la consola de Firebase → Authentication → Users.</p>`;
+}
+async function admAct(t){
+ const a=t.dataset.adm;if(a=='reload')return admin();
+ const u=AU.find(x=>x.id==t.dataset.id);if(!u)return;
+ const ref=db.collection('usuarios').doc(u.id),who=u.name||u.user;
+ try{
+  if(a=='ver'){openDet=openDet==u.id?null:u.id;return drawAdmin()}
+  if(a=='nombre'){const n=prompt('Nuevo nombre para '+who+':',u.name||'');if(!n||!n.trim())return;u.name=n.trim();await ref.set({name:u.name},{merge:true})}
+  if(a=='reset'){if(!confirm('¿Reiniciar todo el progreso de '+who+'? Se borrarán sus respuestas y estrellas.'))return;u.data='{}';u.t=Date.now();await ref.set({data:'{}',t:u.t},{merge:true})}
+  if(a=='bloq'){u.bloqueado=!u.bloqueado;await ref.set({bloqueado:u.bloqueado},{merge:true})}
+  if(a=='borrar'){if(!confirm('¿Borrar los datos de '+who+'? Esto no se puede deshacer.'))return;await ref.delete();AU=AU.filter(x=>x!==u)}
+  drawAdmin();
+ }catch(e){alert('No se pudo completar la acción: '+(e.code||e.message))}
+}
+function route(){if(!ready)return;if(!U)return login('in');if(isAdmin&&(location.hash=='#admin'||!location.hash))return admin();const m=location.hash.match(/^#ficha-(\d+)$/),n=m?+m[1]:0;if(n>=1&&n<=27)ficha(n);else home()}
 window.addEventListener('hashchange',route);
 route();
 }
