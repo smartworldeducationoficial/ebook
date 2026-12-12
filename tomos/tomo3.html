@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartMat Tomo 3 · 6 años</title>
+<meta name="claude:search" content="Cuaderno interactivo de matemáticas para niños de 6 años (primer grado) con 23 fichas: contar hasta 20, comparar, sumas y restas con dibujos, recta numérica, marcos de diez, series, figuras y cuerpos, simetría, patrones, ordinales, reloj, monedas de soles, pictogramas y problemas. El niño toca, une con líneas, pinta y usa un teclado grande de números; ve al instante si acertó y gana estrellas. Funciona en celular y computadora, como un libro de actividades o workbook digital.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1220);--ink:light-dark(#172554,#e6edff);--mut:light-dark(#475785,#a8b6d8);
+--pri:#2563eb;--priT:light-dark(#1d4ed8,#93c5fd);--sky:light-dark(#dbeafe,#1e2b4a);--sky2:light-dark(#eff6ff,#141e34);
+--org:#f97316;--orgT:light-dark(#c2410c,#fdba74);--card:light-dark(#ffffff,#111a2e);
+--line:light-dark(#c7d7f5,#2a3a5c);--ok:light-dark(#15803d,#4ade80);--okb:light-dark(#dcfce7,#13301d);--bad:light-dark(#dc2626,#f87171);--badb:light-dark(#fee2e2,#3a1515)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+/* portada */
+.hero{background:var(--pri);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{padding-top:28px;padding-bottom:36px;position:relative;z-index:1}
+.brand{font:700 18px Fredoka,sans-serif}.brand b{color:#fdba74}
+.hero h1{font-size:clamp(38px,9vw,60px);margin:18px 0 8px}
+.hero p{margin:0;max-width:32em;color:#dbeafe}
+.tag{display:inline-block;background:#fef3c7;color:#92400e;border-radius:99px;padding:4px 14px;font:700 16px Fredoka,sans-serif}
+.syms{position:absolute;inset:0;pointer-events:none}
+.syms span{position:absolute;font:700 64px Fredoka,sans-serif;color:#ffffff22}
+.who{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}
+.who input{font:700 20px Fredoka,sans-serif;height:52px;width:240px;border-radius:14px;border:0;padding:0 14px;background:#fff;color:#172554}
+.prog{display:flex;gap:16px;align-items:center;margin-top:20px;flex-wrap:wrap}
+.pbar{flex:1 1 200px;height:16px;background:#ffffff33;border-radius:99px;overflow:hidden}
+.pbar i{display:block;height:100%;background:#facc15;border-radius:99px;width:0;transition:width .4s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px;padding:24px 0 40px}
+.tile{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px;min-height:80px}
+.tile:hover{border-color:var(--pri)}
+.ico{flex:none;width:52px;height:52px;border-radius:14px;background:var(--sky);display:grid;place-items:center;font-size:28px;position:relative}
+.ico small{position:absolute;right:-6px;top:-6px;background:var(--pri);color:#fff;border-radius:99px;font:700 12px Fredoka,sans-serif;min-width:22px;height:22px;display:grid;place-items:center;padding:0 5px}
+.tile.done .ico{background:#fef3c7}
+.tile b{display:block;font-weight:800;line-height:1.2}
+.st{color:#f59e0b;letter-spacing:1px;font-size:16px}.st i{font-style:normal;color:var(--line)}
+.foot{color:var(--mut);font-size:15px;padding:0 0 28px}
+/* ficha */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:56px}
+.back{background:none;border:0;font-weight:800;color:var(--priT);padding:10px 4px;min-height:48px;font-size:18px}
+.top .brand{margin-left:auto;font-size:15px;color:var(--priT)}.top .brand b{color:var(--org)}
+.fh{display:flex;gap:14px;align-items:center;margin:20px 0 8px}
+.fh .ico{width:58px;height:58px;font-size:32px}
+.fh h2{font-size:clamp(26px,5.5vw,38px)}
+.insw{display:flex;gap:10px;align-items:flex-start;margin:0 0 16px}
+.ins{color:var(--mut);margin:0;max-width:44em;font-size:19px}
+.say{flex:none;width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:22px;padding:0;display:grid;place-items:center}
+.say.sm{width:40px;height:40px;font-size:18px}
+h3{font-size:22px;color:var(--priT);margin:26px 0 10px}
+.note{background:#fef3c7;color:#713f12;border-radius:14px;padding:10px 14px;margin:0 0 14px;font-weight:700}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .note{background:#3b2f0d;color:#fde68a}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.cards.sm{grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))}
+.cards.one{grid-template-columns:1fr}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.sp{justify-content:space-between}
+.big{font:700 30px Fredoka,sans-serif}
+.lbl{font-weight:800;color:var(--mut);font-size:16px}
+/* casilla con teclado */
+.kp{min-width:64px;height:56px;border:3px dashed var(--priT);border-radius:14px;background:var(--sky2);font:700 28px Fredoka,sans-serif;padding:0 8px;color:var(--ink)}
+.kp:empty::before{content:"?";color:var(--mut);opacity:.5}
+.kp.act{border-style:solid;border-color:var(--org);background:#ffedd5;color:#172554}
+.ok{border-style:solid!important;border-color:var(--ok)!important;background:var(--okb)!important}
+.bad{border-style:solid!important;border-color:var(--bad)!important;background:var(--badb)!important}
+div.ok,div.bad{border-radius:14px}
+.pad{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:3px solid var(--pri);box-shadow:0 -8px 24px #0003;padding:10px 12px 14px}
+.pad[hidden]{display:none}
+.padin{max-width:420px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pad button{height:56px;border-radius:14px;border:2px solid var(--line);background:var(--sky2);font:700 28px Fredoka,sans-serif;padding:0}
+.pad .pk-ok{background:var(--ok);border-color:var(--ok);color:#fff;grid-row:span 2;height:auto;font-size:22px}
+.pad .pk-del{font-size:22px}
+@media(max-height:560px){.pad button{height:46px}}
+/* elegir */
+.ch{display:inline-flex;flex-wrap:wrap;gap:8px;border:3px dashed transparent;border-radius:16px;padding:2px}
+.ch button{min-width:60px;min-height:60px;border-radius:14px;border:3px solid var(--line);background:var(--card);font:700 30px Fredoka,sans-serif;padding:0 12px}
+.ch button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.ch.emo button{font-size:34px;background:var(--sky2)}
+.ch.emo button.on{background:#fde68a;border-color:var(--org)}
+.ch.txt button{font:800 20px Nunito,sans-serif}
+/* dibujos para contar */
+.cnt{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.it{position:relative;border:0;background:none;padding:2px;font-size:30px;line-height:1;width:42px;height:42px;border-radius:10px}
+.it[data-n]{background:var(--sky)}
+.it[data-n]::after{content:attr(data-n);position:absolute;right:-3px;bottom:-3px;background:var(--pri);color:#fff;font:700 12px/18px Fredoka,sans-serif;min-width:18px;height:18px;border-radius:9px;padding:0 3px}
+.it.x{opacity:.45}
+.it.x::before{content:"";position:absolute;left:4px;right:4px;top:50%;height:4px;background:var(--bad);border-radius:2px;transform:rotate(-35deg)}
+.op{font:700 32px Fredoka,sans-serif;color:var(--orgT);padding:0 4px}
+.grp{display:flex;flex-wrap:wrap;gap:2px;padding:4px;border-radius:14px;background:var(--sky2)}
+/* unir */
+.match{position:relative;display:grid;grid-template-columns:1fr minmax(56px,22%) 1fr;row-gap:10px;align-items:center}
+.match svg.lines{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.ml,.mr{min-height:62px;border-radius:16px;border:3px solid var(--line);background:var(--card);font:700 24px Fredoka,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;padding:4px 8px;position:relative}
+.ml{grid-column:1}.mr{grid-column:3}
+.ml::after,.mr::before{content:"";position:absolute;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--ink)}
+.ml::after{right:-9px}.mr::before{left:-9px}
+.ml.sel,.mr.sel{border-color:var(--org);background:#ffedd5;color:#172554}
+.ml.pair,.mr.pair{border-color:var(--c)}
+.ml.ok,.ml.bad{border-radius:16px}
+.ml svg,.mr svg{display:block}
+/* recta numérica */
+.nl{border:3px dashed transparent;border-radius:16px;padding:4px}
+.nl svg{display:block;width:100%;height:34px}
+.nlb{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:3px;border-top:4px solid var(--ink);padding-top:6px}
+.nlb button{height:48px;border-radius:12px;border:2px solid var(--line);background:var(--card);font:700 20px Fredoka,sans-serif;padding:0}
+.nlb button.s0{background:var(--org);border-color:var(--org);color:#fff}
+.nlb button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+/* marco de diez */
+.tf{display:grid;grid-template-columns:repeat(5,40px);gap:0;border:3px solid var(--ink);border-radius:6px;width:max-content;overflow:hidden}
+.tf>*{width:40px;height:40px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;padding:0}
+.tf .tk::after,.tf .on::after{content:"";width:28px;height:28px;border-radius:50%;background:var(--pri);display:block}
+.tf .on::after{background:var(--org)}
+.tf.sm{grid-template-columns:repeat(5,26px)}.tf.sm>*{width:26px;height:26px}.tf.sm .tk::after{width:18px;height:18px}
+.dot{display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--org);margin:2px}
+/* series */
+.ser{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ser .n{min-width:56px;height:56px;border-radius:14px;border:3px solid var(--line);display:grid;place-items:center;font:700 26px Fredoka,sans-serif}
+.ser .kp{min-width:56px}
+/* ordenar */
+.ord{display:flex;flex-direction:column;gap:12px;border:3px dashed transparent;padding:4px;border-radius:16px}
+.oc{min-width:60px;min-height:56px;border-radius:14px;border:3px solid var(--pri);background:var(--sky);font:700 26px Fredoka,sans-serif}
+.oc.used{opacity:.2}
+.slots{display:flex;flex-wrap:wrap;gap:6px}
+.slot{width:60px;height:56px;border-radius:14px;border:3px dashed var(--priT);background:var(--sky2);font:700 26px Fredoka,sans-serif;padding:0}
+/* trazar */
+.trz{width:100%;max-width:520px;aspect-ratio:2/1;border:3px solid var(--line);border-radius:18px;background:var(--card);touch-action:none;display:block}
+.tn{min-width:52px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--card);font:700 22px Fredoka,sans-serif}
+.tn.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+/* simetría */
+.sym{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:min(100%,320px);border:3px dashed transparent;padding:3px;border-radius:12px}
+.sym>*{aspect-ratio:1;border:1px solid var(--line);background:var(--card);padding:0;border-radius:0}
+.sym .ax{box-shadow:inset -4px 0 0 #16a34a}
+/* patrón */
+.pat{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pat>span{width:52px;height:52px;display:grid;place-items:center;font-size:36px}
+.cy{width:60px;height:60px;border-radius:14px;border:3px dashed var(--org);background:#fff7ed;font-size:36px;display:grid;place-items:center;padding:0}
+.cy:empty::before{content:"?";font:700 26px Fredoka,sans-serif;color:var(--orgT)}
+.pat svg{width:40px;height:40px;display:block}
+/* reloj */
+.clk svg{width:min(100%,170px);height:auto;display:block;margin:0 auto}
+/* monedas */
+.money{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.coin{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:50%;font:700 15px Fredoka,sans-serif;border:3px solid;flex:none}
+.c1{background:#e5e7eb;border-color:#9ca3af;color:#1f2937}
+.c2{background:#fcd34d;border-color:#b45309;color:#422006}
+.c5{background:radial-gradient(circle,#e5e7eb 0 52%,#fcd34d 53%);border-color:#b45309;color:#1f2937}
+/* pictograma */
+.bar{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;border:3px dashed transparent;padding:3px;border-radius:12px;max-width:420px}
+.bar button{aspect-ratio:1;border-radius:8px;border:2px solid var(--line);background:var(--card);padding:0;max-height:48px}
+.bar button.on{background:var(--org);border-color:var(--org)}
+/* barra de comprobar */
+.dock{position:sticky;bottom:0;background:var(--bg);border-top:2px solid var(--line);margin-top:28px;z-index:4}
+.dock .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;padding-bottom:12px}
+.go{background:var(--org);color:#fff;border:0;border-radius:16px;min-height:58px;padding:0 28px;font:700 22px Fredoka,sans-serif}
+.ghostb{background:none;border:2px solid var(--line);border-radius:14px;min-height:50px;padding:0 16px;font-weight:800}
+.res{flex:1 1 150px;font-weight:800;font-size:17px;line-height:1.3}
+.res.ok2{color:var(--ok)}.res .st{font-size:24px}
+.nav{display:flex;justify-content:space-between;gap:10px;padding:18px 0 30px}
+.party{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+.party span{position:absolute;bottom:-60px;font-size:44px;animation:up 1.8s ease-out forwards}
+@keyframes up{to{transform:translateY(-110vh) rotate(260deg);opacity:.2}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.party{display:none}}
+@media(max-width:520px){.go{padding:0 20px}.it{width:38px;height:38px;font-size:27px}.big{font-size:26px}}
+body.padopen{padding-bottom:300px}
+</style>
+</head>
+<body>
+<main id="app"><div class="wrap"><p>Cargando las fichas…</p></div></main>
+<div class="pad" id="pad" hidden role="dialog" aria-label="Teclado de números"><div class="padin">
+<button type="button" data-d="1">1</button><button type="button" data-d="2">2</button><button type="button" data-d="3">3</button><button type="button" class="pk-del" data-d="del" aria-label="borrar">⌫</button>
+<button type="button" data-d="4">4</button><button type="button" data-d="5">5</button><button type="button" data-d="6">6</button><button type="button" class="pk-ok" data-d="ok" aria-label="listo">Listo ✓</button>
+<button type="button" data-d="7">7</button><button type="button" data-d="8">8</button><button type="button" data-d="9">9</button>
+<button type="button" data-d="0" style="grid-column:2">0</button>
+</div></div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="../comun/smartmat.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+/* ---------- progreso (se guarda en la cuenta del estudiante, ver comun/smartmat.js) ---------- */
+const TOMO_ID='tomo3',TOT=23;             // TOMO_ID debe coincidir con el id en comun/tomos.js
+let S={name:'',f:{}},ready=false;
+const save=()=>SM.saveTomo(TOMO_ID,S.f);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- voz ---------- */
+const canSay='speechSynthesis' in window;
+function speak(t){if(!canSay)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/>/g,' mayor que ').replace(/</g,' menor que ').replace(/S\/ ?(\d)/g,'$1 soles ').replace(/–|−/g,' menos ').replace(/__/g,' cuánto '));u.lang='es-PE';const v=speechSynthesis.getVoices().find(v=>/^es/i.test(v.lang));if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u)}
+const SAY=(t,c='')=>canSay?`<button type="button" class="say ${c}" data-say="${esc(t)}" aria-label="Escuchar">🔊</button>`:'';
+
+/* ---------- piezas ---------- */
+const K=a=>`<button type="button" class="kp" data-k="kp" data-a="${esc(a)}" aria-label="respuesta"></button>`;
+const CH=(a,opts,c='')=>`<div class="ch ${c}" data-k="ch" data-a="${esc(a)}">${opts.map(o=>Array.isArray(o)?`<button type="button" data-v="${esc(o[0])}" aria-label="${esc(o[2]||o[0])}">${o[1]}</button>`:`<button type="button" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+const card=(h,c='')=>`<div class="card ${c}">${h}</div>`;
+const its=(e,n,c='')=>Array.from({length:n},()=>`<button type="button" class="it ${c}" aria-label="dibujo">${e}</button>`).join('');
+const tf=(n,c='',fill='tk')=>`<div class="tf ${c}">${Array.from({length:10},(_,i)=>i<n?`<span class="${fill}"></span>`:(c?'<span></span>':'<button type="button" class="tfc" aria-label="ficha"></button>')).join('')}</div>`;
+const TIP='<div class="note">💡 Toca cada dibujo para contarlo: aparece su número.</div>';
+const ORD=(a,r)=>`<div class="ord" data-k="ord" data-a="${r.join(',')}"><div class="row">${a.map(n=>`<button type="button" class="oc" data-n="${n}">${n}</button>`).join('')}</div><div class="slots">${r.map(()=>`<button type="button" class="slot" aria-label="casilla"></button>`).join('')}</div></div>`;
+const PAL=['#2563eb','#f97316','#16a34a','#db2777','#7c3aed','#0891b2','#ca8a04','#dc2626','#4f46e5','#059669'];
+function MATCH(left,right){/* left: [html, answerKey, label]; right: [key, html] */
+ return `<div class="match"><svg class="lines" aria-hidden="true"></svg>${left.map((l,i)=>`<button type="button" class="ml" data-k="m" data-i="${i}" data-a="${esc(l[1])}" aria-label="${esc(l[2]||l[1])}" style="grid-row:${i+1}">${l[0]}</button>`).join('')}${right.map((r,i)=>`<button type="button" class="mr" data-w="${esc(r[0])}" aria-label="${esc(r[0])}" style="grid-row:${i+1}">${r[1]}</button>`).join('')}</div>`}
+const NL=(a,b)=>`<div class="nl" data-k="nl" data-s="${a}" data-a="${a+b}"><svg viewBox="0 0 110 22" preserveAspectRatio="none" aria-hidden="true"></svg><div class="nlb">${Array.from({length:11},(_,i)=>`<button type="button" data-n="${i}" class="${i==a?'s0':''}">${i}</button>`).join('')}</div></div>`;
+
+function clock(h){
+ let s='<svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="46" fill="var(--card)" stroke="#1e3a8a" stroke-width="4"/>';
+ for(let i=0;i<12;i++){const a=i*30*Math.PI/180;s+=`<line x1="${(Math.sin(a)*40).toFixed(1)}" y1="${(-Math.cos(a)*40).toFixed(1)}" x2="${(Math.sin(a)*44).toFixed(1)}" y2="${(-Math.cos(a)*44).toFixed(1)}" stroke="#1e3a8a" stroke-width="1.6"/>`}
+ for(let i=1;i<=12;i++){const a=i*30*Math.PI/180;s+=`<text x="${(Math.sin(a)*32).toFixed(1)}" y="${(-Math.cos(a)*32+4).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" font-family="Fredoka,sans-serif">${i}</text>`}
+ const ha=(h%12)*30*Math.PI/180;
+ return s+`<line x1="0" y1="0" x2="0" y2="-36" stroke="#f97316" stroke-width="3" stroke-linecap="round"/><line x1="0" y1="0" x2="${(Math.sin(ha)*22).toFixed(1)}" y2="${(-Math.cos(ha)*22).toFixed(1)}" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><circle r="3.5" fill="currentColor"/></svg>`}
+
+const sv=(p,w=56)=>`<svg viewBox="0 0 60 60" width="${w}" height="${w}" aria-hidden="true"><g stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round">${p}</g></svg>`;
+const FIG={
+ pent:sv('<path d="M30 6 54 24 45 52H15L6 24z" fill="#67e8f9"/>'),hexa:sv('<path d="M17 8h26l13 22-13 22H17L4 30z" fill="#a3e635"/>'),
+ rombo:sv('<path d="M30 4 54 30 30 56 6 30z" fill="#f9a8d4"/>'),rect:sv('<rect x="5" y="17" width="50" height="26" fill="#fdba74"/>'),
+ cuad:sv('<rect x="12" y="12" width="36" height="36" fill="#fca5a5"/>'),octo:sv('<path d="M21 5h18l16 16v18L39 55H21L5 39V21z" fill="#cbd5e1"/>'),
+ oval:sv('<ellipse cx="30" cy="30" rx="26" ry="15" fill="#c4b5fd"/>'),luna:sv('<path d="M38 6a24 24 0 1 0 0 48a18 24 0 0 1 0-48z" fill="#fde68a"/>')};
+const BOD={
+ cubo:sv('<path d="M8 22h30v30H8z" fill="#60a5fa"/><path d="M8 22 20 10h30L38 22z" fill="#bfdbfe"/><path d="M38 22 50 10v30L38 52z" fill="#2563eb"/>',64),
+ esfera:sv('<circle cx="30" cy="30" r="25" fill="#f87171"/><circle cx="21" cy="20" r="6" fill="#fecaca" stroke="none"/>',64),
+ cono:sv('<path d="M30 4 12 48a18 6 0 0 0 36 0z" fill="#fb923c"/><ellipse cx="30" cy="48" rx="18" ry="6" fill="#fdba74"/>',64),
+ cilindro:sv('<path d="M14 12v36a16 6 0 0 0 32 0V12" fill="#34d399"/><ellipse cx="30" cy="12" rx="16" ry="6" fill="#a7f3d0"/>',64)};
+const PI={r:'🔴',b:'🔵',g:'🟢',st:'⭐',he:'❤️',ap:'🍎',ba:'🍌',pe:'🍐',
+ sq:'<svg viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" fill="#facc15" stroke="#1f2937" stroke-width="2"/></svg>',
+ tr:'<svg viewBox="0 0 40 40"><path d="M20 5 36 35H4z" fill="#4ade80" stroke="#1f2937" stroke-width="2"/></svg>',
+ ci:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="#f87171" stroke="#1f2937" stroke-width="2"/></svg>'};
+const coins=a=>`<div class="money">${a.map(v=>`<span class="coin c${v}">S/${v}</span>`).join('')}</div>`;
+const SYM=[['Corazón','#ef4444',['0110','1111','1111','0111','0011','0001']],['Casa','#f97316',['0001','0011','0111','1111','1111','1110']],['Árbol','#22c55e',['0001','0011','0111','0011','0111','0001']],
+ ['Mariposa','#a855f7',['1100','1110','1111','0111','1110','1100']],['Rombo','#3b82f6',['0001','0011','0111','0111','0011','0001']],['Estrella','#eab308',['0001','0001','1111','0111','0011','0101']]];
+const symGrid=(rows,col)=>`<div class="sym" data-k="paint" data-col="${col}" data-a="${rows.map(r=>[...r].reverse().join('')).join('')}">${rows.map(r=>[...r].map((x,j)=>`<span class="${j==3?'ax':''}" style="${x=='1'?'background:'+col:''}"></span>`).join('')+[0,1,2,3].map(()=>`<button type="button" class="c" aria-label="cuadrito"></button>`).join('')).join('')}</div>`;
+
+/* ---------- las 23 fichas ---------- */
+const F=[
+{i:'🍎',t:'Cuenta y escribe del 10 al 15',d:'Cuenta con cuidado cuántos dibujos hay en cada fila. Después toca el recuadro y marca el número.',h:()=>TIP+
+ `<div class="cards one">`+[['Manzanas','🍎',10],['Estrellas','⭐',11],['Globos','🎈',12],['Flores','🌻',13],['Peces','🐟',14],['Galletas','🍪',15]].map(([n,e,c])=>card(`<div class="row sp"><b>${n}</b>${K(c)}</div><div class="cnt">${its(e,c)}</div>`)).join('')+'</div>'},
+{i:'✏️',t:'Traza y escribe del 11 al 20',d:'Elige un número y repásalo con tu dedo. Después ordena los números del 11 al 20 tocándolos en orden.',h:()=>
+ `<h3>Repasa con tu dedo</h3><div class="row" style="margin-bottom:10px">${[11,12,13,14,15,16,17,18,19,20].map(n=>`<button type="button" class="tn${n==11?' on':''}" data-t="${n}">${n}</button>`).join('')}</div><canvas class="trz" id="trz" width="600" height="300" aria-label="Zona para trazar el número"></canvas><div class="row" style="margin-top:8px"><button type="button" class="ghostb" id="trclr">Borrar trazo</button></div>`+
+ `<h3>Ordena del 11 al 20</h3><div class="card">${ORD([14,11,17,20,12,16,19,13,18,15],[11,12,13,14,15,16,17,18,19,20])}</div>`+
+ `<h3>¿Qué número es?</h3><div class="note">Un marco lleno son 10. Suma los puntos que sobran.</div><div class="cards sm">`+[12,15,17,19].map(n=>card(`<div class="row">${tf(10,'sm')}<span>${'<i class="dot"></i>'.repeat(n-10)}</span></div><div class="row sp"><span class="lbl">10 + ${n-10} =</span>${K(n)}</div>`)).join('')+'</div>'},
+{i:'🔤',t:'Une cada número con su nombre',d:'Toca un número y luego toca la palabra que lo nombra. Se dibuja una línea.',h:()=>
+ card(MATCH([1,2,3,4,5,6,7,8,9,10].map((n,i)=>[n,['uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez'][i],String(n)]),['cuatro','uno','diez','seis','dos','nueve','tres','ocho','cinco','siete'].map(w=>[w,w])))},
+{i:'🐊',t:'Mayor, menor o igual',d:'Compara los dos números y toca el signo correcto: > mayor, < menor, = igual. La boca se abre hacia el número más grande.',h:()=>
+ `<div class="note">🐊 La boca del cocodrilo siempre se come al número más grande: 8 &gt; 3</div><div class="cards sm" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))">`+
+ [[7,4],[3,8],[5,5],[9,6],[2,6],[10,7],[4,4],[1,9],[8,3],[6,12]].map(([a,b])=>card(`<div class="row sp" style="flex-wrap:nowrap"><span class="big">${a}</span>${CH(a>b?'>':a<b?'<':'=',['>','<','='])}<span class="big">${b}</span></div>`)).join('')+'</div>'},
+{i:'➕',t:'Sumas con dibujos (parte 1)',d:'Cuenta los dibujos de los dos grupos y marca cuántos hay en total.',h:()=>TIP+
+ `<div class="cards">`+[['⭐',4,3],['🎈',5,3],['🍪',5,4],['❤️',5,5],['🐟',3,4],['🌻',6,2],['✏️',4,5],['🍬',6,4]].map(([e,a,b])=>card(`<div class="cnt"><span class="grp">${its(e,a)}</span><span class="op">+</span><span class="grp">${its(e,b)}</span></div><div class="row sp"><span class="big">${a} + ${b} =</span>${K(a+b)}</div>`)).join('')+'</div>'},
+{i:'🍓',t:'Sumas con dibujos (parte 2)',d:'Seguimos sumando. Cuenta los dibujos de los dos grupos y marca el total.',h:()=>TIP+
+ `<div class="cards">`+[['🍎',6,2],['🍌',7,3],['🍐',5,4],['🍊',4,6],['🍓',8,2],['🍒',3,6],['🍍',5,5],['🍉',7,2]].map(([e,a,b])=>card(`<div class="cnt"><span class="grp">${its(e,a)}</span><span class="op">+</span><span class="grp">${its(e,b)}</span></div><div class="row sp"><span class="big">${a} + ${b} =</span>${K(a+b)}</div>`)).join('')+'</div>'},
+{i:'🐸',t:'Sumas en la recta numérica',d:'Empieza en el número naranja y salta hacia la derecha tantos espacios como dice el segundo número. Toca el número donde llegas.',h:()=>
+ `<div class="cards one">`+[[3,4],[2,5],[6,3],[5,4],[4,4],[7,2]].map(([a,b])=>card(`<span class="big">${a} + ${b} = ?</span>${NL(a,b)}`)).join('')+'</div>'},
+{i:'🧩',t:'Completa la operación',d:'Piensa qué número falta para que la operación sea correcta y márcalo en el recuadro.',h:()=>
+ `<div class="cards sm" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))">`+
+ [[3,'+',null,5],[4,'+',null,7],[2,'+',null,6],[5,'+',null,8],[6,'+',null,10],[null,'+',3,7],[null,'+',2,5],[8,'−',null,3],[9,'−',null,4],[10,'−',null,6]].map(([a,o,b,r])=>{const x=a==null?(o=='+'?r-b:r+b):(o=='+'?r-a:a-r);const p=v=>v==null?K(x):`<span class="big">${v}</span>`;return card(`<div class="row" style="justify-content:center;flex-wrap:nowrap">${p(a)}<span class="op">${o}</span>${p(b)}<span class="op">=</span><span class="big">${r}</span></div>`)}).join('')+'</div>'},
+{i:'🔟',t:'Marcos de diez',d:'Cuenta las fichas azules. ¿Cuántas faltan para llegar a 10? Puedes tocar los cuadros vacíos para llenarlos.',h:()=>
+ `<div class="cards">`+[3,6,8,5,7,2,9,4].map(n=>card(`${tf(n)}<div class="row"><span class="big">${n} +</span>${K(10-n)}<span class="big">= 10</span></div>`)).join('')+'</div>'},
+{i:'➖',t:'Restas con dibujos (parte 1)',d:'Toca los dibujos que se quitan para tacharlos. Luego cuenta cuántos quedan sin tachar.',h:()=>
+ `<div class="note">✂️ Toca un dibujo para tacharlo. Tócalo otra vez para quitar la raya.</div><div class="cards">`+[['⭐',7,3],['🎈',8,5],['🍪',6,2],['❤️',9,4],['🐟',5,2],['🌻',9,6],['✏️',7,4],['🍬',8,3]].map(([e,a,b])=>card(`<div class="cnt">${its(e,a,'xx')}</div><div class="row sp"><span class="big">${a} − ${b} =</span>${K(a-b)}</div>`)).join('')+'</div>'},
+{i:'🎈',t:'Restas con dibujos (parte 2)',d:'Sigue restando. Tacha los que se quitan y marca cuántos quedan.',h:()=>
+ `<div class="note">✂️ Toca un dibujo para tacharlo.</div><div class="cards">`+[['⭐',10,3],['🎈',9,6],['🍪',10,5],['❤️',8,2],['🐟',10,7],['🌻',9,3],['✏️',10,4],['🍬',10,5]].map(([e,a,b])=>card(`<div class="cnt">${its(e,a,'xx')}</div><div class="row sp"><span class="big">${a} − ${b} =</span>${K(a-b)}</div>`)).join('')+'</div>'},
+{i:'🦘',t:'Contar de 2 en 2, de 5 en 5 y de 10 en 10',d:'Mira cómo suben los números y marca los que faltan en cada serie.',h:()=>
+ `<div class="cards one">`+[[[2,4,0,8,0,12],'de 2 en 2'],[[5,0,15,20,0,30],'de 5 en 5'],[[10,20,0,40,50,0],'de 10 en 10'],[[0,4,6,0,10,12],'de 2 en 2'],[[5,10,0,20,25,0],'de 5 en 5'],[[10,0,30,0,50,60],'de 10 en 10'],[[1,3,0,7,0,11],'de 2 en 2'],[[2,0,6,8,10,0],'de 2 en 2']].map(([a,l])=>{const step=+l.match(/\d+/)[0],first=a[0]||a[1]-step;return card(`<span class="lbl">Cuenta ${l}</span><div class="ser">${a.map((x,i)=>x?`<span class="n">${x}</span>`:K(first+i*step)).join('')}</div>`)}).join('')+'</div>'},
+{i:'🚂',t:'Antes y después (hasta el 20)',d:'Mira el número del centro. Marca el número que va justo ANTES y el que va justo DESPUÉS.',h:()=>
+ `<div class="cards sm" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))">`+[12,15,18,13,16,19,14,17,11].map(n=>card(`<div class="row" style="justify-content:center;flex-wrap:nowrap">${K(n-1)}<span class="big" style="background:var(--sky);border-radius:50%;width:64px;height:64px;display:grid;place-items:center">${n}</span>${K(n+1)}</div><div class="row sp lbl"><span>antes</span><span>después</span></div>`)).join('')+'</div>'},
+{i:'🔷',t:'Encuentra la figura igual',d:'Toca una figura de la izquierda y luego su pareja idéntica de la derecha.',h:()=>
+ card(MATCH(['pent','hexa','rombo','rect','cuad','octo','oval','luna'].map(k=>[FIG[k],k]),['octo','luna','rect','pent','oval','hexa','cuad','rombo'].map(k=>[k,FIG[k]])))},
+{i:'🎲',t:'Cuerpos geométricos',d:'Estas formas no son planas: se pueden tocar. Une cada cuerpo con su nombre.',h:()=>
+ `<div class="note">🎲 Un dado es un cubo, una pelota es una esfera, un cono de helado es un cono y una lata es un cilindro.</div>`+
+ card(MATCH(['cubo','esfera','cono','cilindro'].map(k=>[BOD[k],k]),['cilindro','cubo','cono','esfera'].map(k=>[k,k[0].toUpperCase()+k.slice(1)])))},
+{i:'🦋',t:'Simetría: completa el dibujo',d:'Cada dibujo tiene una línea verde en el centro. Pinta los cuadritos de la derecha igual que los de la izquierda, como en un espejo.',h:()=>
+ `<div class="cards sm" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))">`+SYM.map(([n,c,r])=>card(`<b>${n}</b>${symGrid(r,c)}`)).join('')+'</div>'},
+{i:'🔁',t:'Patrones con tres elementos',d:'Descubre cómo se repite cada patrón. Toca los recuadros naranjas para cambiar el dibujo hasta que sea el correcto.',h:()=>
+ `<div class="note">👆 Cada toque cambia el dibujo del recuadro.</div><div class="cards one">`+[[['r','b','g','r','b','g'],['r','b'],'r|b|g'],[['sq','tr','ci','sq','tr','ci'],['sq','tr'],'sq|tr|ci'],[['st','st','he','he','st','st'],['he','he'],'st|he'],[['ap','ba','pe','ap','ba','pe'],['ap','ba'],'ap|ba|pe'],[['r','b','b','r','b','b'],['r','b'],'r|b']].map(([s,a,o],i)=>card(`<span class="lbl">Patrón ${i+1}</span><div class="pat">${s.map(k=>`<span>${PI[k]}</span>`).join('')}${a.map(k=>`<button type="button" class="cy" data-k="cy" data-o="${o}" data-a="${k}" aria-label="recuadro para completar"></button>`).join('')}</div>`)).join('')+'</div>'},
+{i:'🏆',t:'Primero, segundo… quinto',d:'Mira cada fila de izquierda a derecha y toca el dibujo que se pide.',h:()=>
+ `<div class="note">👉 Empieza a contar desde la izquierda: primero, segundo, tercero, cuarto, quinto.</div><div class="cards">`+[['QUINTO',['🐱','🐦','🐟','🦋','🎈'],5],['TERCERO',['⭐','❤️','🍎','🍐','🍌'],3],['PRIMERO',['🐟','🐱','🐦','☀️','📘'],1],['CUARTO',['🦋','🍌','🐱','🐦','🐟'],4],['SEGUNDO',['🐦','🐟','❤️','🐱','⭐'],2],['QUINTO',['⭐','🎈','🍎','🐟','❤️'],5]].map(([w,e,a])=>card(`<span>Toca el <b>${w}</b>.</span>${CH(a,e.map((x,i)=>[i+1,x,'posición '+(i+1)]),'emo')}`)).join('')+'</div>'},
+{i:'⏰',t:'El reloj: horas en punto',d:'Cuando la aguja larga está en el 12, la aguja corta nos dice la hora. Marca qué hora es en cada reloj.',h:()=>
+ `<div class="note">⏰ Aguja larga en el 12 = en punto. Mira hacia dónde apunta la aguja corta.</div><div class="cards sm">`+[3,6,9,12,5,8].map(h=>card(`<div class="clk">${clock(h)}</div><div class="row" style="justify-content:center"><span class="big" style="font-size:22px">Son las</span>${K(h)}<span class="big" style="font-size:22px">: 00</span></div>`)).join('')+'</div>'},
+{i:'🪙',t:'Monedas de soles',d:'Cuenta cuánto dinero hay en cada fila y marca el total en soles.',h:()=>
+ `<div class="note">🪙 S/1 vale 1 sol · S/2 vale 2 soles · S/5 vale 5 soles</div><div class="cards">`+[[1,1,2],[2,2,1],[5,1],[5,2],[1,1,1,1],[2,2,2],[5,2,1]].map(a=>card(`${coins(a)}<div class="row"><span class="big">S/</span>${K(a.reduce((x,y)=>x+y,0))}</div>`)).join('')+'</div>'},
+{i:'📊',t:'Pictograma: cuenta y pinta',d:'Cuenta las frutas y pinta un cuadro por cada una. Después responde las preguntas.',h:()=>
+ `<div class="cards one">`+[['Manzanas','🍎',5],['Plátanos','🍌',3],['Naranjas','🍊',7],['Fresas','🍓',4]].map(([n,e,c])=>card(`<div class="row"><b style="min-width:6em">${n}</b><span style="font-size:28px;letter-spacing:2px">${e.repeat(c)}</span></div><div class="bar" data-k="bar" data-a="${c}">${[1,2,3,4,5,6,7,8].map(l=>`<button type="button" data-l="${l}" aria-label="cuadro ${l}"></button>`).join('')}</div>`)).join('')+
+ `</div><h3>Responde</h3><div class="cards">`+[['¿Cuántas naranjas hay?',7],['¿Cuántas fresas hay?',4],['¿Cuántas manzanas más que plátanos hay?',2]].map(([q,a])=>card(`<div class="row sp" style="flex-wrap:nowrap"><span>${SAY(q,'sm')} ${q}</span>${K(a)}</div>`)).join('')+'</div>'},
+{i:'📖',t:'Problemas con sumas y restas',d:'Escucha o lee cada historia. Piensa si hay que sumar o restar y marca la respuesta.',h:()=>
+ `<div class="cards">`+[['Ana tiene 6 globos y recibe 3 más. ¿Cuántos globos tiene ahora?',9,'🎈'],['Hay 9 galletas en el plato y se comen 4. ¿Cuántas quedan?',5,'🍪'],['Leo tiene 5 manzanas y su mamá le da 4 más. ¿Cuántas tiene en total?',9,'🍎'],['En un árbol hay 8 pajaritos y vuelan 3. ¿Cuántos quedan?',5,'🐦'],['Sofía tiene 7 lápices y regala 2. ¿Cuántos le quedan?',5,'✏️'],['Mateo tiene 4 carritos rojos y 5 carritos azules. ¿Cuántos carritos tiene?',9,'🚗'],['En un plato hay 10 fresas y Camila se come 6. ¿Cuántas fresas quedan?',4,'🍓'],['Lucía tiene 3 muñecas, su abuela le da 3 y su tía 2 más. ¿Cuántas tiene?',8,'🪆'],['Había 10 mariposas en un jardín y se fueron 7. ¿Cuántas quedan?',3,'🦋']]
+ .map(([q,a,e],i)=>card(`<div class="row" style="flex-wrap:nowrap;align-items:flex-start">${SAY(q,'sm')}<span><b>${i+1}.</b> ${q}</span></div><div class="row sp"><span style="font-size:30px">${e}</span>${K(a)}</div>`)).join('')+'</div>'},
+{i:'🏅',t:'Reto matemático final',d:'¡Demuestra todo lo que has aprendido! Resuelve cada reto con mucha atención.',h:()=>
+ `<div class="cards">`+[['Resuelve la suma: 6 + 3 =',K(9)],['Resuelve la resta: 10 – 4 =',K(6)],['Completa: 5 + __ = 9',K(4)],['¿Qué número va entre el 14 y el 16?',K(15)],['¿Cómo se escribe el número 7?',CH('siete',['seis','siete','nueve'],'txt')],
+ ['Esta figura es un hexágono. ¿Cuántos lados tiene?',`<div class="row sp">${FIG.hexa}${K(6)}</div>`],['¿Qué número es mayor: 12 o 9?',CH(12,[12,9])],['Cuenta de 2 en 2: 2, 4, 6, __',K(8)],['La aguja corta está en el 3 y la larga en el 12. ¿Qué hora es?',`<div class="row sp"><div class="clk" style="width:120px">${clock(3)}</div><span class="row"><span>Son las</span>${K(3)}</span></div>`],['¿Cuántos soles son una moneda de S/5 y dos de S/1?',`<div class="row sp">${coins([5,1,1])}${K(7)}</div>`]]
+ .map(([q,h],i)=>card(`<div class="row" style="flex-wrap:nowrap;align-items:flex-start">${SAY(q,'sm')}<span><b>Reto ${i+1}.</b> ${q}</span></div>${h}`)).join('')+'</div>'}
+];
+
+/* ---------- valores ---------- */
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim();
+function getV(el){
+ const k=el.dataset.k;
+ if(k=='paint')return $$('.c',el).map(c=>c.classList.contains('on')?1:0).join('');
+ if(k=='ord')return $$('.slot',el).map(s=>s.dataset.v||'').join(',');
+ if(k=='bar')return String($$('.on',el).length||'');
+ return el.dataset.v||'';
+}
+function setV(el,v){
+ const k=el.dataset.k;if(v==null)v='';
+ if(k=='kp'){el.dataset.v=v;el.textContent=v;return}
+ if(k=='ch'){el.dataset.v=v;$$('button',el).forEach(b=>b.classList.toggle('on',v!==''&&b.dataset.v==v));return}
+ if(k=='m'){el.dataset.v=v;return}
+ if(k=='cy'){el.dataset.v=v;el.innerHTML=PI[v]||'';return}
+ if(k=='nl'){el.dataset.v=v;drawNL(el);return}
+ if(k=='paint'){const col=el.dataset.col;$$('.c',el).forEach((c,i)=>{const on=v[i]=='1';c.classList.toggle('on',on);c.style.background=on?col:''});return}
+ if(k=='bar'){setBar(el,+v||0);return}
+ if(k=='ord'){const a=v?v.split(','):[];$$('.slot',el).forEach((s,i)=>{s.dataset.v=a[i]||'';s.textContent=a[i]||''});$$('.oc',el).forEach(b=>b.classList.toggle('used',a.includes(b.dataset.n)))}
+}
+function right(el,v){const a=el.dataset.a;if(['paint','ord'].includes(el.dataset.k))return v==a;return v!==''&&norm(v)==norm(a)}
+function setBar(el,n){$$('button',el).forEach(b=>b.classList.toggle('on',+b.dataset.l<=n))}
+function drawNL(el){const s=+el.dataset.s,v=el.dataset.v===''||el.dataset.v==null?null:+el.dataset.v;
+ $$('.nlb button',el).forEach(b=>b.classList.toggle('on',v!=null&&+b.dataset.n==v&&v!=s));
+ let p='';if(v!=null&&v>s)for(let i=s;i<v;i++){const x1=i*10+5,x2=x1+10;p+=`<path d="M${x1} 21 Q${x1+5} -4 ${x2} 21" fill="none" stroke="#f97316" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`}
+ $('svg',el).innerHTML=p}
+function drawLines(m){
+ const svg=$('svg.lines',m),R=m.getBoundingClientRect();svg.setAttribute('viewBox',`0 0 ${R.width} ${R.height}`);svg.setAttribute('width',R.width);svg.setAttribute('height',R.height);
+ $$('.mr',m).forEach(r=>{r.classList.remove('pair');r.style.removeProperty('--c')});
+ let p='';$$('.ml',m).forEach(l=>{l.classList.remove('pair');l.style.removeProperty('--c');const v=l.dataset.v;if(!v)return;const r=$$('.mr',m).find(x=>x.dataset.w==v);if(!r)return;
+  const c=PAL[+l.dataset.i%PAL.length];l.style.setProperty('--c',c);r.style.setProperty('--c',c);l.classList.add('pair');r.classList.add('pair');
+  const a=l.getBoundingClientRect(),b=r.getBoundingClientRect();
+  p+=`<line x1="${a.right-R.left}" y1="${a.top+a.height/2-R.top}" x2="${b.left-R.left}" y2="${b.top+b.height/2-R.top}" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`});
+ svg.innerHTML=p}
+const redrawAll=()=>$$('.match').forEach(drawLines);
+window.addEventListener('resize',redrawAll);
+
+/* ---------- trazar ---------- */
+let TR=null;
+function initTrace(){const c=$('#trz');if(!c){TR=null;return}const x=c.getContext('2d');let n=11,down=false,last=null;
+ const ink=getComputedStyle(document.body).color;
+ const bg=()=>{x.clearRect(0,0,600,300);x.font='700 230px Fredoka, Nunito, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillStyle='rgba(37,99,235,.13)';x.fillText(n,300,162);x.setLineDash([10,10]);x.lineWidth=4;x.strokeStyle='rgba(37,99,235,.6)';x.strokeText(n,300,162);x.setLineDash([])};
+ const pos=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*300/r.height]};
+ c.onpointerdown=e=>{down=true;last=pos(e);c.setPointerCapture(e.pointerId)};
+ c.onpointermove=e=>{if(!down)return;const p=pos(e);x.strokeStyle='#f97316';x.lineWidth=16;x.lineCap='round';x.beginPath();x.moveTo(...last);x.lineTo(...p);x.stroke();last=p};
+ c.onpointerup=c.onpointercancel=()=>{down=false};
+ bg();document.fonts&&document.fonts.ready.then(bg);
+ TR={set(v){n=v;bg()},clear:bg}}
+
+/* ---------- teclado ---------- */
+let act=null;const pad=$('#pad');
+function openPad(b){if(act)act.classList.remove('act');act=b;b.classList.add('act');pad.hidden=false;document.body.classList.add('padopen');
+ const r=b.getBoundingClientRect(),lim=innerHeight-pad.offsetHeight-90;if(r.bottom>lim||r.top<70)window.scrollBy({top:r.top-Math.min(lim-r.height,innerHeight*.3),behavior:'smooth'})}
+function closePad(){if(act)act.classList.remove('act');act=null;pad.hidden=true;document.body.classList.remove('padopen')}
+function padKey(d){if(!act)return;let v=act.dataset.v||'';
+ if(d=='ok'){closePad();return}
+ if(d=='del')v=v.slice(0,-1);else v=v.length>=2?d:(v=='0'?d:v+d);
+ setV(act,v);clearMarks(act);store()}
+pad.addEventListener('click',e=>{const b=e.target.closest('button');if(b)padKey(b.dataset.d)});
+document.addEventListener('keydown',e=>{if(!act)return;if(/^\d$/.test(e.key)){padKey(e.key);e.preventDefault()}else if(e.key=='Backspace'){padKey('del');e.preventDefault()}else if(e.key=='Enter'||e.key=='Escape'){closePad();e.preventDefault()}});
+
+/* ---------- estado ---------- */
+let cur=0;
+const fields=()=>$$('[data-a]',$('#fbody'));
+function store(){if(!cur)return;const f=S.f[cur]=S.f[cur]||{};f.v=fields().map(getV);save()}
+const stars=n=>`<span class="st" aria-label="${n} de 3 estrellas">${'★'.repeat(n)}<i>${'★'.repeat(3-n)}</i></span>`;
+const totalStars=()=>Object.values(S.f).reduce((s,f)=>s+(f.s||0),0);
+
+function home(){
+ cur=0;closePad();document.title='SmartMat Tomo 3 · 6 años';
+ const ts=totalStars(),done=Object.values(S.f).filter(f=>f.s).length;
+ $('#app').innerHTML=`<section class="hero"><div class="syms" aria-hidden="true">${[['+',8,12],['−',80,10],['=',88,60],['5',62,72],['3',18,74],['★',44,6]].map(([c,x,y])=>`<span style="left:${x}%;top:${y}%">${c}</span>`).join('')}</div><div class="wrap">
+ <div class="brand">Smart<b>Mat</b> Education</div>
+ <h1>Matemáticas<br>Tomo 3</h1>
+ <p>Números hasta el 20, sumas y restas con dibujos, figuras, patrones, el reloj y las monedas.</p>
+ <div class="who"><span class="tag">6 años · 1.er grado</span><span class="sm-user">Hola, <b>${esc(S.name)}</b><a class="sm-outb" href="../index.html#tomos">← Mis tomos</a><button type="button" class="sm-outb" id="out">Cerrar sesión</button></span></div>
+ <div class="prog"><b>${S.name?esc(S.name)+': ':''}${done} de ${TOT} fichas · ${ts} ★</b><div class="pbar"><i style="width:${done/TOT*100}%"></i></div></div>
+ </div></section>
+ <div class="wrap"><div class="grid">${F.map((f,i)=>{const s=S.f[i+1]?.s||0;return `<button type="button" class="tile${s?' done':''}" data-go="${i+1}"><span class="ico">${f.i}<small>${i+1}</small></span><span><b>${f.t}</b>${stars(s)}</span></button>`}).join('')}</div>
+ <p class="foot">Tus respuestas se guardan en tu cuenta: entra desde cualquier celular o computadora.</p></div>`;
+}
+function ficha(n){
+ cur=n;closePad();const f=F[n-1];document.title=`Ficha ${n} · ${f.t}`;
+ $('#app').innerHTML=`<header class="top"><div class="wrap"><button class="back" data-go="0">← Fichas</button><span class="brand">Smart<b>Mat</b> · Tomo 3</span></div></header>
+ <div class="wrap"><div class="fh"><span class="ico">${f.i}<small>${n}</small></span><h2>${f.t}</h2></div><div class="insw">${SAY(f.d)}<p class="ins">${f.d}</p></div><div id="fbody">${f.h()}</div>
+ <div class="nav">${n>1?`<button class="ghostb" data-go="${n-1}">← Ficha ${n-1}</button>`:'<span></span>'}${n<TOT?`<button class="ghostb" data-go="${n+1}">Ficha ${n+1} →</button>`:'<button class="ghostb" data-go="0">Ver todas →</button>'}</div></div>
+ <div class="dock"><div class="wrap"><button class="go" id="chk">Comprobar</button><span class="res" id="res" aria-live="polite">${S.f[n]?.s?`Tu mejor resultado: ${stars(S.f[n].s)}`:''}</span><button class="ghostb" id="clr">Borrar</button></div></div>`;
+ $$('[data-k=nl]').forEach(drawNL);
+ const sv=S.f[n]?.v;if(sv)fields().forEach((el,i)=>setV(el,sv[i]));
+ initTrace();window.scrollTo(0,0);requestAnimationFrame(redrawAll);
+ document.fonts&&document.fonts.ready.then(redrawAll);
+}
+function party(){const p=document.createElement('div');p.className='party';p.innerHTML=Array.from({length:14},(_,i)=>`<span style="left:${(i*7+3)%96}%;animation-delay:${(i%5)*.12}s">${i%3?'⭐':'🌟'}</span>`).join('');document.body.appendChild(p);setTimeout(()=>p.remove(),2600)}
+function check(){
+ closePad();const fs=fields();let ok=0;
+ fs.forEach(el=>{const g=right(el,getV(el));ok+=g;el.classList.toggle('ok',g);el.classList.toggle('bad',!g)});
+ const p=ok/fs.length,s=p==1?3:p>=.8?2:p>=.5?1:0,f=S.f[cur]=S.f[cur]||{};
+ f.s=Math.max(f.s||0,s);store();
+ const r=$('#res');r.className='res'+(p==1?' ok2':'');
+ const msg=p==1?'¡Excelente! Todo correcto':p>=.8?'¡Muy bien!':p>=.5?'¡Vas bien! Revisa lo rojo.':'¡Sigue intentando! Revisa lo rojo.';
+ r.innerHTML=`${msg}<br>${ok} de ${fs.length} ${stars(s)}`;
+ if(p==1){party();speak((S.name?S.name+', ':'')+'¡excelente! Todo correcto')}
+ const b=$('#fbody .bad');if(b&&p<1)b.scrollIntoView({block:'center',behavior:'smooth'});
+}
+const clearMarks=el=>{const c=el.closest('[data-a]');c&&c.classList.remove('ok','bad')};
+
+/* ---------- eventos ---------- */
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');
+ if(act&&!e.target.closest('#pad')&&!(t&&t.classList.contains('kp')))closePad();
+ if(!t||t.closest('#pad'))return;
+ if(t.dataset.say!=null)return speak(t.dataset.say);
+ if(t.dataset.go!=null){const g=+t.dataset.go;location.hash=g?'ficha-'+g:'inicio';return}
+ if(t.id=='out')return SM.logout();
+ if(t.id=='chk')return check();
+ if(t.id=='clr'){closePad();fields().forEach(el=>{clearMarks(el);setV(el,'')});$$('.it').forEach(i=>{i.classList.remove('x');delete i.dataset.n});$$('.tfc.on').forEach(c=>c.classList.remove('on'));redrawAll();$('#res').textContent='';store();return}
+ if(t.classList.contains('kp'))return openPad(t);
+ if(t.classList.contains('it')){
+  if(t.classList.contains('xx')){t.classList.toggle('x');return}
+  const box=t.closest('.card')||t.parentElement;
+  if(t.dataset.n){const k=+t.dataset.n;delete t.dataset.n;$$('.it[data-n]',box).forEach(o=>{if(+o.dataset.n>k)o.dataset.n=+o.dataset.n-1})}
+  else t.dataset.n=$$('.it[data-n]',box).length+1;return}
+ if(t.classList.contains('tfc')){t.classList.toggle('on');return}
+ if(t.classList.contains('tn')){$$('.tn').forEach(b=>b.classList.toggle('on',b===t));TR&&TR.set(+t.dataset.t);return}
+ if(t.id=='trclr'){TR&&TR.clear();return}
+ const p=t.parentElement;
+ if(p.dataset.k=='ch'){setV(p,p.dataset.v==t.dataset.v?'':t.dataset.v);clearMarks(p);return store()}
+ if(t.dataset.k=='cy'){const o=t.dataset.o.split('|'),i=o.indexOf(t.dataset.v);setV(t,o[(i+1)%o.length]);clearMarks(t);return store()}
+ const nl=t.closest('[data-k=nl]');if(nl){const v=t.dataset.n;setV(nl,nl.dataset.v==v||+v==+nl.dataset.s?'':v);clearMarks(nl);return store()}
+ const pt=t.closest('[data-k=paint]');if(pt&&t.classList.contains('c')){const on=!t.classList.contains('on');t.classList.toggle('on',on);t.style.background=on?pt.dataset.col:'';clearMarks(pt);return store()}
+ const br=t.closest('[data-k=bar]');if(br){const l=+t.dataset.l,n=$$('.on',br).length;setBar(br,n==l?l-1:l);clearMarks(br);return store()}
+ const m=t.closest('.match');if(m){
+  const sel=$('.sel',m);
+  const link=(l,r)=>{$$('.ml',m).forEach(o=>{if(o!==l&&o.dataset.v==r.dataset.w){setV(o,'');clearMarks(o)}});setV(l,r.dataset.w);clearMarks(l);$$('.sel',m).forEach(x=>x.classList.remove('sel'));drawLines(m);store()};
+  if(t.classList.contains('ml')){
+   if(sel&&sel.classList.contains('mr'))return link(t,sel);
+   if(sel===t){t.classList.remove('sel');return}
+   if(t.dataset.v){setV(t,'');clearMarks(t);drawLines(m);store()}
+   $$('.sel',m).forEach(x=>x.classList.remove('sel'));t.classList.add('sel');return}
+  if(t.classList.contains('mr')){
+   if(sel&&sel.classList.contains('ml'))return link(sel,t);
+   if(sel===t){t.classList.remove('sel');return}
+   $$('.sel',m).forEach(x=>x.classList.remove('sel'));t.classList.add('sel');return}
+ }
+ const od=t.closest('[data-k=ord]');if(od){
+  if(t.classList.contains('oc')&&!t.classList.contains('used')){const s=$$('.slot',od).find(x=>!x.dataset.v);if(s){s.dataset.v=t.dataset.n;s.textContent=t.dataset.n;t.classList.add('used')}}
+  else if(t.classList.contains('slot')&&t.dataset.v){const c=$$('.oc',od).find(b=>b.dataset.n==t.dataset.v);c&&c.classList.remove('used');t.dataset.v='';t.textContent=''}
+  clearMarks(od);return store()}
+});
+
+function route(){if(!ready)return;const m=location.hash.match(/^#ficha-(\d+)$/),n=m?+m[1]:0;if(n>=1&&n<=TOT)ficha(n);else home()}
+window.addEventListener('hashchange',route);
+if(canSay)speechSynthesis.getVoices();
+SM.start({onUser:u=>{S={name:u.name,f:SM.loadTomo(TOMO_ID).f};ready=true;route()}});
+}
+</script>
+</body>
+</html>

@@ -9,6 +9,8 @@
    color / acento → colores de su tarjeta en la biblioteca.
    ===================================================================== */
 window.TOMOS=[
+ {id:'tomo3',num:3,area:'Matemáticas',edad:'6 años',grado:'1.er grado',fichas:23,archivo:'tomos/tomo3.html',color:'#2563eb',acento:'#fdba74',
+  temas:'Números hasta el 20, sumas y restas con dibujos, figuras, patrones, el reloj y las monedas.'},
  {id:'tomo4',num:4,area:'Matemáticas',edad:'7 años',grado:'2.° grado',fichas:27,archivo:'tomos/tomo4.html',color:'#0f766e',acento:'#fdba74',
   temas:'Números hasta 100, sumas y restas, primeras multiplicaciones, geometría y medida.'},
  {id:'tomo5',num:5,area:'Matemáticas',edad:'8 años',grado:'3.er grado',fichas:28,archivo:'tomos/tomo5.html',color:'#312e81',acento:'#fbbf24',
