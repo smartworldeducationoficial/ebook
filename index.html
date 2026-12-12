@@ -172,6 +172,8 @@ td,th{border:2px solid var(--line);padding:6px 10px;text-align:left}th{backgroun
 .sb.danger{color:var(--bad);border-color:var(--bad)}
 .pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:800;background:var(--okb);color:var(--ok)}.pill.off{background:var(--badb);color:var(--bad)}
 .det{background:var(--mint2)}.det td{white-space:normal}
+.nf{margin:6px 0 4px;gap:12px}
+.nrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;font-size:14px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:520px){.vop{font-size:24px}.fh{margin-top:16px}}
@@ -215,11 +217,9 @@ async function loadUser(user){
   const d=await db.collection('usuarios').doc(U).get();if(U!==user.uid)return;
   if(d.exists){const r=d.data();if(r.bloqueado&&!isAdmin)return 'bloqueado';if(r.name)S.name=r.name;
    if((r.t||0)>(S.t||0)){S.f=JSON.parse(r.data||'{}');S.t=r.t;lsSet(KEY+':'+U,S)}else if((S.t||0)>(r.t||0))push()}
-  else{
-   // la primera cuenta creada en este navegador hereda el progreso que había antes del login
-   const old=lsGet(KEY);if(old&&old.f&&!Object.keys(S.f).length&&!lsGet(KEY+':migrado')){S.f=old.f;lsSet(KEY+':migrado',1)}
-   S.t=Date.now();lsSet(KEY+':'+U,S);push();
-  }
+  else if(isAdmin){S.t=Date.now();lsSet(KEY+':'+U,S);push()}
+  // solo el administrador crea cuentas: sin ficha en la base de datos no hay acceso
+  else return 'sinacceso';
  }catch(e){console.warn('No se pudo leer de Firebase',e)}
 }
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -417,55 +417,40 @@ function home(){
  <div class="wrap"><div class="grid">${F.map((f,i)=>{const s=S.f[i+1]?.s||0;return `<button type="button" class="tile${s?' done':''}" data-go="${i+1}"><span class="num">${i+1}</span><span><b>${f.t}</b>${stars(s)}</span></button>`}).join('')}</div>
  <p class="foot">Tus respuestas se guardan en tu cuenta: entra desde cualquier celular o computadora.</p></div>`;
 }
-function login(mode='in'){
- cur=0;document.title='Iniciar sesión · SmartMat';const reg=mode=='up';
+const authErr=x=>{const c=x.code||'';
+ return c=='auth/email-already-in-use'?'Ese usuario ya existe. Elige otro.'
+  :/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c)?'Usuario o contraseña incorrectos.'
+  :c=='auth/weak-password'?'La contraseña es muy débil. Usa al menos 6 caracteres.'
+  :c=='auth/too-many-requests'?'Demasiados intentos. Espera un momento y vuelve a probar.'
+  :c=='auth/network-request-failed'?'No hay conexión a internet.'
+  :c=='auth/operation-not-allowed'?'Falta activar "Correo electrónico/contraseña" en Firebase Authentication.'
+  :'No se pudo continuar ('+(c||x.message)+').'};
+function login(){
+ cur=0;document.title='Iniciar sesión · SmartMat';
  $('#app').innerHTML=`<section class="login"><div class="syms" aria-hidden="true">${[['+',8,12],['−',80,10],['×',88,62],['÷',10,70],['=',60,84]].map(([c,x,y])=>`<span style="left:${x}%;top:${y}%">${c}</span>`).join('')}</div>
- <div class="lbox"><div class="brand">Smart<b>Mat</b> Education</div><h1>${reg?'Crear cuenta':'Iniciar sesión'}</h1>
- <div class="tabs" role="tablist"><button type="button" role="tab" id="tin" aria-selected="${!reg}">Entrar</button><button type="button" role="tab" id="tup" aria-selected="${reg}">Crear cuenta</button></div>
+ <div class="lbox"><div class="brand">Smart<b>Mat</b> Education</div><h1>Iniciar sesión</h1>
  <form id="lf" novalidate>
-  ${reg?`<label class="fl">Tu nombre<input class="t" id="lname" autocomplete="name" maxlength="30" placeholder="Ej. Sofía"></label>`:''}
   <label class="fl">Usuario<input class="t" id="luser" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="24" required></label>
-  <label class="fl">Contraseña<input class="t" id="lpw" type="password" autocomplete="${reg?'new-password':'current-password'}" required></label>
-  ${reg?`<label class="fl">Repite la contraseña<input class="t" id="lpw2" type="password" autocomplete="new-password" required></label>`:''}
+  <label class="fl">Contraseña<input class="t" id="lpw" type="password" autocomplete="current-password" required></label>
   <p class="lerr" id="lerr" role="alert"></p>
-  <button class="go" type="submit">${reg?'Crear cuenta':'Entrar'}</button>
+  <button class="go" type="submit">Entrar</button>
  </form>
- <p class="foot" style="padding:0;margin:0">Entra con tu cuenta desde cualquier celular o computadora.</p></div></section>`;
- $('#tin').onclick=()=>login('in');$('#tup').onclick=()=>login('up');
- $(reg?'#lname':'#luser').focus();
+ <p class="foot" style="padding:0;margin:0">¿No tienes usuario? Pídeselo a tu maestro o maestra.</p></div></section>`;
+ $('#luser').focus();
  if(blockedMsg){$('#lerr').textContent=blockedMsg;blockedMsg=''}
  $('#lf').addEventListener('submit',async e=>{
   e.preventDefault();const err=m=>{$('#lerr').textContent=m};
-  const u=$('#luser').value.trim().toLowerCase(),pw=$('#lpw').value,email=u+'@'+DOM;
-  if(!/^[a-z0-9._-]{3,24}$/.test(u))return err('El usuario debe tener 3 a 24 letras o números, sin espacios.');
-  let nm='';
-  if(reg){
-   if(u=='admin')return err('Ese usuario está reservado. Elige otro.');
-   nm=$('#lname').value.trim();
-   if(!nm)return err('Escribe tu nombre.');
-   if(pw.length<6)return err('La contraseña debe tener al menos 6 caracteres.');
-   if(pw!==$('#lpw2').value)return err('Las contraseñas no coinciden.');
-  }else if(!pw)return err('Escribe tu contraseña.');
-  const btn=$('#lf .go'),txt=btn.textContent;btn.disabled=true;btn.textContent='Un momento…';err('');
-  try{
-   if(reg){pendName=nm;const cr=await auth.createUserWithEmailAndPassword(email,pw);await cr.user.updateProfile({displayName:nm}).catch(()=>{})}
-   else await auth.signInWithEmailAndPassword(email,pw);
-  }catch(x){
-   pendName='';btn.disabled=false;btn.textContent=txt;
-   const c=x.code||'';
-   err(c=='auth/email-already-in-use'?'Ese usuario ya existe. Elige otro o entra.'
-    :/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c)?'Usuario o contraseña incorrectos.'
-    :c=='auth/weak-password'?'La contraseña es muy débil. Usa al menos 6 caracteres.'
-    :c=='auth/too-many-requests'?'Demasiados intentos. Espera un momento y vuelve a probar.'
-    :c=='auth/network-request-failed'?'No hay conexión a internet.'
-    :c=='auth/operation-not-allowed'?'Falta activar "Correo electrónico/contraseña" en Firebase Authentication.'
-    :'No se pudo continuar ('+(c||x.message)+').');
-  }
+  const u=$('#luser').value.trim().toLowerCase(),pw=$('#lpw').value;
+  if(!u)return err('Escribe tu usuario.');if(!pw)return err('Escribe tu contraseña.');
+  const btn=$('#lf .go');btn.disabled=true;btn.textContent='Un momento…';err('');
+  try{await auth.signInWithEmailAndPassword(u+'@'+DOM,pw)}
+  catch(x){btn.disabled=false;btn.textContent='Entrar';err(authErr(x))}
  });
 }
 function logout(){flush();auth.signOut()}
 auth.onAuthStateChanged(async user=>{
- if(user&&await loadUser(user)=='bloqueado'){U=null;blockedMsg='Tu cuenta está bloqueada. Pide ayuda a tu maestro o maestra.';return auth.signOut()}
+ const st=user&&await loadUser(user);
+ if(st=='bloqueado'||st=='sinacceso'){U=null;blockedMsg=st=='bloqueado'?'Tu cuenta está bloqueada. Pide ayuda a tu maestro o maestra.':'Tu cuenta no está habilitada. Pide ayuda a tu maestro o maestra.';return auth.signOut()}
  if(!user){U=null;isAdmin=false;S={name:'',f:{},t:0}}
  ready=true;route();
 });
@@ -542,7 +527,13 @@ function drawAdmin(){
  const tot=rows.reduce((s,u)=>s+u._s,0),act=rows.filter(u=>!u.bloqueado).length;
  $('#amsg').textContent='Aquí ves a todos los estudiantes, su progreso y puedes administrar sus cuentas.';
  $('#abody').innerHTML=`<div class="kpis"><div class="kpi"><b>${rows.length}</b>estudiantes</div><div class="kpi"><b>${act}</b>activos</div><div class="kpi"><b>${tot} ★</b>estrellas en total</div></div>
- <div class="row" style="margin-bottom:12px"><button class="sb" data-adm="reload">↻ Actualizar</button></div>
+ <form id="nuevo" class="card nf" novalidate><h3 style="margin:0">Crear estudiante</h3>
+  <div class="nrow"><label class="fl">Nombre<input class="t" id="nnm" maxlength="30" placeholder="Ej. Sofía Pérez"></label>
+  <label class="fl">Usuario<input class="t" id="nus" maxlength="24" autocapitalize="none" spellcheck="false" autocomplete="off" placeholder="Ej. sofia"></label>
+  <label class="fl">Contraseña<input class="t" id="npw" maxlength="40" autocomplete="new-password" placeholder="Mínimo 6 caracteres"></label></div>
+  <div class="row"><button class="go" type="submit" style="min-height:46px;font-size:18px">Crear estudiante</button><span class="lerr" id="nmsg" role="status"></span></div>
+ </form>
+ <div class="row" style="margin:14px 0 12px"><button class="sb" data-adm="reload">↻ Actualizar</button></div>
  ${rows.length?`<div class="tscroll"><table class="utab"><thead><tr><th>Nombre</th><th>Usuario</th><th>Fichas</th><th>Estrellas</th><th>Última actividad</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>
  ${rows.map(u=>`<tr><td><b>${esc(u.name||'—')}</b></td><td>${esc(u.user||'—')}</td><td>${u._d} / 27</td><td>${u._s} ★</td><td>${fdate(u.t)}</td>
   <td><span class="pill${u.bloqueado?' off':''}">${u.bloqueado?'Bloqueado':'Activo'}</span></td>
@@ -551,6 +542,27 @@ function drawAdmin(){
  </tbody></table></div>`:'<p class="note">Todavía no hay estudiantes registrados.</p>'}
  <p class="foot">Para borrar por completo una cuenta (y liberar su usuario) ve a la consola de Firebase → Authentication → Users.</p>`;
 }
+// una segunda instancia de Firebase crea la cuenta sin cerrar la sesión del administrador
+let auth2=null;
+document.addEventListener('submit',async e=>{
+ if(e.target.id!='nuevo')return;e.preventDefault();
+ const nm=$('#nnm').value.trim(),u=$('#nus').value.trim().toLowerCase(),pw=$('#npw').value,m=$('#nmsg');
+ const msg=(t,ok)=>{m.textContent=t;m.style.color=ok?'var(--ok)':''};
+ if(!nm)return msg('Escribe el nombre.');
+ if(!/^[a-z0-9._-]{3,24}$/.test(u))return msg('El usuario debe tener 3 a 24 letras o números, sin espacios.');
+ if(u=='admin')return msg('Ese usuario está reservado.');
+ if(pw.length<6)return msg('La contraseña debe tener al menos 6 caracteres.');
+ const b=$('#nuevo .go');b.disabled=true;msg('Creando…',true);
+ try{
+  auth2=auth2||firebase.initializeApp(firebase.app().options,'altas').auth();
+  const cr=await auth2.createUserWithEmailAndPassword(u+'@'+DOM,pw);
+  const doc={name:nm,user:u,data:'{}',t:0};
+  await db.collection('usuarios').doc(cr.user.uid).set(doc);
+  await auth2.signOut();
+  AU.unshift({id:cr.user.uid,...doc});drawAdmin();
+  $('#nmsg').textContent=`✓ Listo: ${nm} entra con usuario «${u}» y contraseña «${pw}». Anótala, no se vuelve a mostrar.`;$('#nmsg').style.color='var(--ok)';
+ }catch(x){b.disabled=false;msg(authErr(x))}
+});
 async function admAct(t){
  const a=t.dataset.adm;if(a=='reload')return admin();
  const u=AU.find(x=>x.id==t.dataset.id);if(!u)return;
