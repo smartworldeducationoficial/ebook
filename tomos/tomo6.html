@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartMat Tomo 6 · 9 años</title>
+<meta name="claude:search" content="Cuaderno interactivo de matemáticas para niños de 9 años (cuarto grado) con 25 fichas: números hasta 100 000, números romanos, multiplicación por dos cifras, división con residuo, múltiplos y primos, operaciones combinadas, fracciones, decimales, triángulos, cuadriláteros, área, coordenadas, medidas, tiempo, estadística, probabilidad y ecuaciones. El niño escribe, toca, ordena y pinta, y ve al instante si acertó, con estrellas por ficha. Funciona en celular y computadora, como un libro de actividades o workbook digital.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== Colores del Tomo 6 (azul marino + coral). Cambia aquí para ajustar el estilo ===== */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1526);--ink:light-dark(#0b2545,#e6edf7);--mut:light-dark(#475a73,#a9b8cc);
+--pri:#0f4c81;--priT:light-dark(#0f4c81,#93c5fd);--soft:light-dark(#dce7f3,#1b3354);--soft2:light-dark(#f5f8fc,#12223a);
+--org:#e4572e;--orgT:light-dark(#c2410c,#fdba74);--navy:light-dark(#0b2545,#cfe0f5);--card:light-dark(#ffffff,#0f1f35);
+--line:light-dark(#cbd8e8,#2a4365);--ok:light-dark(#15803d,#4ade80);--okb:light-dark(#dcfce7,#14341f);--bad:light-dark(#dc2626,#f87171);--badb:light-dark(#fee2e2,#3b1616)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.f{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+/* portada */
+.hero{background:#0b2545;color:#fff;position:relative;overflow:hidden}
+.hero .wrap{padding-top:28px;padding-bottom:36px;position:relative;z-index:1}
+.hero .c1{position:absolute;right:-90px;top:-110px;width:300px;height:300px;border-radius:50%;background:#0f4c81}
+.hero .c2{position:absolute;right:-40px;top:120px;width:150px;height:150px;border-radius:50%;background:#e4572e;opacity:.9}
+.brand{font:700 18px Fredoka,sans-serif}.brand b{color:#ff8a65}
+.hero .tomo{color:#fbd5c9;font:700 18px Fredoka,sans-serif;margin-top:18px}
+.hero h1{font-size:clamp(36px,8vw,56px);margin:6px 0 8px}
+.hero p{margin:0;max-width:34em;color:#dce7f3}
+.tag{display:inline-block;background:#fff;color:#0b2545;border-radius:99px;padding:4px 14px;font:700 15px Fredoka,sans-serif}
+.syms{position:absolute;inset:0;pointer-events:none}
+.syms span{position:absolute;font:700 60px Fredoka,sans-serif;color:#ffffff1c}
+.who{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}
+.prog{display:flex;gap:16px;align-items:center;margin-top:20px;flex-wrap:wrap}
+.pbar{flex:1 1 200px;height:14px;background:#ffffff33;border-radius:99px;overflow:hidden}
+.pbar i{display:block;height:100%;background:#ff8a65;border-radius:99px;width:0;transition:width .4s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px;padding:24px 0 48px}
+.tile{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px;min-height:72px}
+.tile:hover{border-color:var(--pri)}
+.num{flex:none;width:40px;height:40px;border-radius:12px;background:var(--pri);color:#fff;display:grid;place-items:center;font:700 18px Fredoka,sans-serif}
+.tile .num{background:var(--soft);color:var(--priT)}.tile.done .num{background:var(--pri);color:#fff}
+.tile b{display:block;font-weight:800;line-height:1.2}
+.st{color:#f59e0b;letter-spacing:1px;font-size:15px}.st i{font-style:normal;color:var(--line)}
+/* ficha */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:56px}
+.back{background:none;border:0;font-weight:800;color:var(--priT);padding:10px 4px;min-height:44px}
+.top .brand{margin-left:auto;font-size:15px;color:var(--navy)}.top .brand b{color:var(--orgT)}
+.fh{display:flex;gap:14px;align-items:center;margin:22px 0 8px}
+.fh .num{width:52px;height:52px;font-size:24px;border-radius:14px}
+.fh h2{font-size:clamp(26px,5vw,36px);color:var(--navy)}
+.ins{color:var(--mut);margin:0 0 18px;max-width:46em}
+h3{font-size:21px;color:var(--priT);margin:26px 0 10px}
+.note{background:var(--soft2);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:10px 0;color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.cards.sm{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))}
+.cards.xs{grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr))}
+.cards.md{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.cards.one{grid-template-columns:1fr}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.sb{justify-content:space-between}.nw{flex-wrap:nowrap}.cen{justify-content:center}
+.big{font:700 24px Fredoka,sans-serif}
+.lbl{font-weight:800;color:var(--mut);font-size:14px}
+label.fl{display:flex;flex-direction:column;gap:2px;font-size:14px;font-weight:800;color:var(--mut)}
+input,select{font:700 20px Fredoka,sans-serif;color:var(--ink);background:var(--soft2);border:2px dashed var(--priT);border-radius:12px;height:48px;padding:0 8px;text-align:center;width:72px}
+input.w{width:110px}input.t{width:100%;text-align:left;padding:0 12px;font-size:18px}input.s{width:58px}input.xs{width:46px;padding:0 4px}
+select{width:auto;min-width:130px;max-width:100%;text-align:left;font-size:17px}
+.ok{border-style:solid!important;border-color:var(--ok)!important;background:var(--okb)!important}
+.bad{border-style:solid!important;border-color:var(--bad)!important;background:var(--badb)!important}
+div.ok,div.bad,span.ok,span.bad{border-radius:14px}
+/* elecciones */
+.ch{display:inline-flex;flex-wrap:wrap;gap:6px;border:2px dashed transparent;border-radius:14px;padding:2px}
+.ch button{min-width:48px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--card);font:700 20px Fredoka,sans-serif;padding:0 10px}
+.ch button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.ch.txt button{font:800 16px Nunito,sans-serif}
+.cards.xs .ch.txt{display:flex;flex-direction:column;width:100%}
+/* operaciones en columna */
+.vop{font:700 28px/1.2 Fredoka,sans-serif;text-align:right;display:grid;justify-items:end;gap:2px;padding:8px 14px}
+.vop hr{width:100%;border:0;border-top:3px solid var(--ink);margin:2px 0 6px}
+.vop .k{font-size:14px;color:var(--mut);justify-self:start;font-family:Nunito}
+.vop input{width:120px}
+.svgw svg{display:block;width:100%;height:auto}
+/* división */
+.dv{display:inline-grid;grid-template-columns:auto auto;font:700 28px/1.3 Fredoka,sans-serif;align-self:center}
+.dv .dd{padding:0 10px 0 4px}.dv .ds{border-left:3px solid currentColor;border-bottom:3px solid currentColor;padding:0 12px}
+/* fracción */
+.fr{display:inline-flex;flex-direction:column;align-items:center;font:700 22px/1 Fredoka,sans-serif;vertical-align:middle;border:2px dashed transparent;padding:2px}
+.fr i{display:block;width:100%;min-width:22px;border-top:3px solid currentColor;margin:3px 0}
+.fr input{width:58px;height:42px}
+.card>.fr{align-self:flex-start}
+/* pintar */
+.paint{display:grid;gap:6px;border:2px dashed transparent;padding:4px}
+.paint .c{min-height:48px;border:2px solid var(--line);border-radius:10px;background:var(--card);font:800 16px Nunito,sans-serif;padding:0 8px}
+.paint .c.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.paint.nums{grid-template-columns:repeat(auto-fill,minmax(44px,1fr))}
+.paint.nums .c{font:700 18px Fredoka,sans-serif;padding:0}
+.fbar{display:flex;gap:0;padding:4px;border:2px dashed transparent;border-radius:12px}
+.ops{display:inline-flex;gap:6px;border:2px dashed transparent;border-radius:14px;padding:2px}
+.ops .c{min-width:48px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--card);font:700 22px Fredoka,sans-serif;padding:0}
+.ops .c.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.multi{display:flex;flex-wrap:wrap}
+/* ordenar */
+.ord{display:flex;flex-direction:column;gap:10px;border:2px dashed transparent;padding:4px}
+.oc{min-width:60px;min-height:48px;border-radius:12px;border:2px solid var(--pri);background:var(--soft);font:700 20px Fredoka,sans-serif;padding:2px 8px;white-space:nowrap}
+.oc.used{opacity:.25}
+.slots{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.slot{min-width:62px;min-height:48px;border-radius:12px;border:2px dashed var(--priT);background:var(--soft2);font:700 20px Fredoka,sans-serif;padding:2px 6px;white-space:nowrap}
+.oc .fr,.slot .fr{font-size:17px;padding:0;border:0}
+.sg{font:700 20px Fredoka,sans-serif;color:var(--mut)}
+/* gráfico de barras para pintar */
+.bars{display:flex;gap:6px;align-items:flex-end;overflow-x:auto;padding-bottom:4px}
+.yax{display:flex;flex-direction:column;font:700 12px Fredoka,sans-serif;color:var(--mut);text-align:right;padding-bottom:26px}
+.yax span{height:24px;line-height:24px}
+.bcol{flex:1 1 0;min-width:52px;display:flex;flex-direction:column;align-items:stretch;gap:4px}
+.bcol>span{font-weight:800;font-size:12px;text-align:center;height:22px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vbar{display:flex;flex-direction:column;border:2px dashed transparent;border-radius:10px;padding:2px}
+.vbar .bc{height:24px;border:1.5px solid var(--line);border-top-width:0;background:var(--card);padding:0;border-radius:0}
+.vbar .bc:first-child{border-top-width:1.5px;border-radius:6px 6px 0 0}
+.vbar .bc.on{background:var(--pri);border-color:var(--pri)}
+/* cuadrícula de coordenadas */
+.plane{position:relative;width:100%;max-width:380px;aspect-ratio:1;margin:0 auto;border:2px dashed transparent;border-radius:12px}
+.plane svg{position:absolute;inset:0;width:100%;height:100%}
+.plane .pt{position:absolute;width:26px;height:26px;transform:translate(-50%,-50%);border:0;background:none;padding:0;border-radius:50%;display:grid;place-items:center}
+.plane .pt::after{content:'';width:6px;height:6px;border-radius:50%;background:var(--line)}
+.plane .pt.on::after{width:14px;height:14px;background:var(--org)}
+/* tablas simples */
+table.tb{border-collapse:collapse;width:100%;max-width:420px}
+.tb td,.tb th{border:2px solid var(--line);padding:6px 10px;text-align:left}.tb th{background:var(--soft)}
+.tb td input{height:42px}
+.tally{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:6px;max-width:560px}
+.tally span{background:var(--soft2);border:1px solid var(--line);border-radius:8px;text-align:center;font:700 18px/34px Fredoka,sans-serif}
+/* barra de comprobar */
+.dock{position:sticky;bottom:0;background:var(--bg);border-top:2px solid var(--line);margin-top:28px;z-index:4}
+.dock .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px;padding-bottom:12px}
+.go{background:var(--org);color:#fff;border:0;border-radius:14px;min-height:52px;padding:0 26px;font:700 20px Fredoka,sans-serif}
+.ghostb{background:none;border:2px solid var(--line);border-radius:14px;min-height:48px;padding:0 14px;font-weight:800}
+.res{flex:1 1 140px;font-weight:800;font-size:15px;line-height:1.3}
+.res.ok2{color:var(--ok)}.res .st{font-size:22px}
+.nav{display:flex;justify-content:space-between;gap:10px;padding:18px 0 30px}
+.foot{color:var(--mut);font-size:14px;padding:0 0 28px}
+@media(max-width:520px){.go{padding:0 18px}.dock .ghostb{min-height:44px}.res{flex-basis:90px}.vop{font-size:24px}.fh{margin-top:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"><div class="wrap"><p>Cargando las fichas…</p></div></main>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="../comun/smartmat.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+/* ---------- progreso (se guarda en la cuenta del estudiante, ver comun/smartmat.js) ---------- */
+const TOMO_ID='tomo6';                    // debe coincidir con el id en comun/tomos.js
+const TOMO='Tomo 6',EDAD='9 años';
+let S={name:'',f:{}},ready=false;
+const save=()=>SM.saveTomo(TOMO_ID,S.f);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- piezas reutilizables ----------
+   Cada respuesta es un elemento con data-a="respuesta". Varias respuestas válidas se separan con |
+   Una respuesta vacía permitida se escribe así: "0|" (acepta 0 o dejarlo en blanco). Los decimales llevan coma: "2,5" */
+const N=(a,c='')=>`<input class="${c}" inputmode="${/,/.test(a)?'decimal':'numeric'}" autocomplete="off" aria-label="respuesta" data-a="${esc(a)}">`;
+const T=(a,c='t')=>`<input class="${c}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="respuesta" data-a="${esc(a)}">`;
+const TM=a=>`<input class="w" data-k="time" autocomplete="off" inputmode="text" placeholder="0:00" aria-label="hora" data-a="${a}">`;
+const CH=(a,opts,c='')=>`<div class="ch ${c}" data-k="ch" data-a="${esc(a)}">${opts.map(o=>`<button type="button" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+const SEL=(a,opts)=>`<select data-a="${esc(a)}" aria-label="elige"><option value="">Elige…</option>${opts.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`;
+const card=(h,c='')=>`<div class="card ${c}">${h}</div>`;
+const L=(t,h)=>`<label class="fl">${t}${h}</label>`;
+const Q=(q,h)=>card(`<span>${q}</span>${h}`);
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');           // 45302 → 45 302
+const dec=n=>String(+n.toFixed(2)).replace('.',',');                        // 6.5 → 6,5
+const vop=(k,a,b,s,r)=>card(`<div class="vop"><span class="k">${k})</span><span>${a}</span><span>${s} ${b}</span><hr>${N(r)}</div>`);
+const ABC='abcdefghijklmnop';
+const fr=(n,d)=>`<span class="fr"><span>${n}</span><i></i><span>${d}</span></span>`;
+const ni='<input inputmode="numeric" autocomplete="off" aria-label="número">';
+const frc=a=>`<span class="fr" data-k="frc" data-a="${a}">${ni}<i></i>${ni}</span>`;   // fracción que escribe el niño: "6/9|2/3"
+const pad=m=>String(m).padStart(2,'0');
+const NUM='font-size:20px';
+
+/* número en palabras (hasta 99 999) */
+const U=['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte','veintiuno','veintidós','veintitrés','veinticuatro','veinticinco','veintiséis','veintisiete','veintiocho','veintinueve'];
+const DEC=['','','','treinta','cuarenta','cincuenta','sesenta','setenta','ochenta','noventa'];
+const CEN=['','ciento','doscientos','trescientos','cuatrocientos','quinientos','seiscientos','setecientos','ochocientos','novecientos'];
+function w3(n){if(n==100)return 'cien';const c=Math.floor(n/100),r=n%100;let s=c?CEN[c]:'';
+ if(r){const w=r<30?U[r]:DEC[Math.floor(r/10)]+(r%10?' y '+U[r%10]:'');s=s?s+' '+w:w}return s||'cero'}
+function words(n){if(n<1000)return w3(n);const t=Math.floor(n/1000),r=n%1000;
+ let s=t==1?'mil':w3(t).replace(/veintiuno$/,'veintiún').replace(/uno$/,'un')+' mil';return r?s+' '+w3(r):s}
+
+/* dibujos */
+const svgFit=(pts,fill,w=130,h=90)=>{ // polígono escalado para caber en w×h
+ const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),y0=Math.min(...ys),sw=Math.max(...xs)-x0,sh=Math.max(...ys)-y0,k=Math.min((w-12)/sw,(h-12)/sh);
+ const ox=(w-sw*k)/2,oy=(h-sh*k)/2;
+ return `<svg viewBox="0 0 ${w} ${h}" width="100%" style="max-width:${w+40}px" aria-hidden="true"><path d="M${pts.map(p=>((p[0]-x0)*k+ox).toFixed(1)+' '+((p[1]-y0)*k+oy).toFixed(1)).join('L')}z" fill="${fill}" stroke="#0b2545" stroke-width="2.5" stroke-linejoin="round"/></svg>`};
+function tri(a,b,fill){ // triángulo a partir de los dos ángulos de la base (en grados)
+ const r=Math.PI/180,t=Math.sin(b*r)/Math.sin((a+b)*r);
+ return svgFit([[0,0],[1,0],[t*Math.cos(a*r),-t*Math.sin(a*r)]],fill);
+}
+const ngon=(n,fill)=>svgFit(Array.from({length:n},(_,i)=>[Math.sin(i*2*Math.PI/n),-Math.cos(i*2*Math.PI/n)]),fill,90,90);
+/* plano cartesiano 0–10. pts = [['A',2,3],…] */
+const PX=x=>10+x*10,PY=y=>110-y*10;
+function planeSvg(pts=[]){
+ let s='<svg viewBox="0 0 120 120" aria-hidden="true">';
+ for(let i=0;i<=10;i++)s+=`<line x1="${PX(i)}" y1="${PY(0)}" x2="${PX(i)}" y2="${PY(10)}" stroke="var(--line)" stroke-width=".6"/><line x1="${PX(0)}" y1="${PY(i)}" x2="${PX(10)}" y2="${PY(i)}" stroke="var(--line)" stroke-width=".6"/><text x="${PX(i)}" y="117" font-size="4.5" text-anchor="middle" fill="currentColor" font-family="Fredoka,sans-serif">${i}</text>${i?`<text x="6.5" y="${PY(i)+1.6}" font-size="4.5" text-anchor="end" fill="currentColor" font-family="Fredoka,sans-serif">${i}</text>`:''}`;
+ s+=`<line x1="${PX(0)}" y1="${PY(0)}" x2="${PX(10)+4}" y2="${PY(0)}" stroke="currentColor" stroke-width="1.2"/><line x1="${PX(0)}" y1="${PY(0)}" x2="${PX(0)}" y2="${PY(10)-4}" stroke="currentColor" stroke-width="1.2"/><text x="116" y="${PY(0)+1.5}" font-size="5" font-weight="700" fill="currentColor">x</text><text x="${PX(0)-1.5}" y="4.5" font-size="5" font-weight="700" fill="currentColor">y</text><polygon class="poly" fill="#e4572e33" stroke="#e4572e" stroke-width="1.2"/>`;
+ pts.forEach(([n,x,y])=>s+=`<circle cx="${PX(x)}" cy="${PY(y)}" r="2" fill="#e4572e"/><text x="${PX(x)+2.5}" y="${PY(y)-2.5}" font-size="6" font-weight="700" fill="currentColor" font-family="Fredoka,sans-serif">${n}</text>`);
+ return s+'</svg>';
+}
+
+/* ---------- las 25 fichas ----------
+   t = título, d = instrucción, h = función que devuelve el HTML de la ficha */
+const F=[
+{t:'Números hasta el 100 000',d:'Ubica cada cifra en el tablero de valor posicional y escribe cómo se lee el número. Si no hay cifra en esa posición, escribe 0.',h:()=>
+ `<div class="note"><b>DM</b> = decenas de millar · <b>UM</b> = unidades de millar · <b>C</b> = centenas · <b>D</b> = decenas · <b>U</b> = unidades</div><div class="cards">`+
+ [45302,78016,9547,60280,13905,99999,30070,52418].map(n=>{const d=String(n).padStart(5,'0').split('');
+ return card(`<div class="big">${fmt(n)}</div><div class="row nw">${['DM','UM','C','D','U'].map((k,i)=>L(k,N(i==0&&d[i]=='0'?'0|':d[i],'xs'))).join('')}</div>${L('Se lee',T(words(n)))}`)}).join('')+
+ `</div><h3>Escribe en cifras</h3><div class="cards">`+[40500,18036,99900,70007].map(n=>card(`<b>${words(n)}</b>${N(n,'w')}`)).join('')+'</div>'},
+{t:'Valor posicional y descomposición',d:'Descompón los números según el valor de cada cifra. Luego halla el valor de una cifra y compón números.',h:()=>
+ `<div class="note">Ejemplo: <b>73 845</b> → <b>70 000 + 3 000 + 800 + 40 + 5</b>. Si una cifra es 0, escribe 0.</div><h3>Descompón</h3><div class="cards one">`+
+ [26193,58407,91360,40528].map(n=>{const d=String(n).split('').map(Number);return card(`<div class="big">${fmt(n)}</div><div class="row">${d.map((x,i)=>(i?'<b>+</b>':'')+N(String(x*10**(4-i)),'w')).join('')}</div>`)}).join('')+
+ `</div><h3>¿Cuál es el valor de la cifra 6?</h3><div class="cards sm">`+[[46213,6000],[18506,6],[61870,60000],[90650,600],[32064,60],[76002,6000]].map(([n,v])=>card(`<div class="big">${fmt(n)}</div>${N(v,'w')}`)).join('')+
+ `</div><h3>Compón el número</h3><div class="cards md">`+[['5 DM + 3 UM + 2 D',53020],['8 UM + 4 C + 9 U',8409],['7 DM + 6 C',70600],['2 DM + 2 UM + 2 C + 2 D + 2 U',22222]].map(([q,a])=>card(`<b class="big" style="font-size:19px">${q} =</b>${N(a,'w')}`)).join('')+'</div>'},
+{t:'Comparar, ordenar y redondear',d:'Compara con >, < o =. Ordena los números y redondéalos a la centena y al millar.',h:()=>
+ `<div class="cards md">`+[[45678,45687],[90001,89999],[12345,12345],[67890,76890],[30300,30030],[8999,10000],[54321,54312],[71007,71070]].map(([a,b])=>card(`<div class="row sb nw"><span class="big" style="${NUM}">${fmt(a)}</span>${CH(a>b?'>':a<b?'<':'=',['>','<','='])}<span class="big" style="${NUM}">${fmt(b)}</span></div>`)).join('')+
+ `</div><h3>Ordena de menor a mayor</h3><p class="lbl" style="margin:0 0 8px">Toca los números en orden. Toca una casilla para quitar el número.</p><div class="cards one">`+[[34560,34506,35460,30456,36054],[70100,7100,71000,70010,17000]].map(a=>card(ord(a,'<'))).join('')+
+ `</div><h3>Redondea</h3><div class="note">Mira la cifra de la derecha: si es 5 o más, sube; si es menor que 5, se queda igual.</div><div class="cards md">`+
+ [3482,15749,28350,49961,72615,60098].map(n=>card(`<div class="big">${fmt(n)}</div><div class="row">${L('A la centena',N(Math.round(n/100)*100,'w'))}${L('Al millar',N(Math.round(n/1000)*1000,'w'))}</div>`)).join('')+'</div>'},
+{t:'Números romanos',d:'Usa los valores de los símbolos y las reglas para convertir entre números romanos y arábigos.',h:()=>
+ `<div class="note"><b>I</b> = 1 · <b>V</b> = 5 · <b>X</b> = 10 · <b>L</b> = 50 · <b>C</b> = 100 · <b>D</b> = 500 · <b>M</b> = 1000<br>I, X, C y M se repiten hasta 3 veces. Un símbolo menor a la derecha suma (VI = 6) y a la izquierda resta (IV = 4, IX = 9, XL = 40, XC = 90, CD = 400, CM = 900).</div>`+
+ `<h3>Escribe en números arábigos</h3><div class="cards sm">`+[['XIV',14],['XXIX',29],['XLV',45],['LXXVIII',78],['XC',90],['CXL',140],['DCCC',800],['MCMXCIX',1999]].map(([r,a])=>card(`<div class="big">${r}</div>${N(a,'w')}`)).join('')+
+ `</div><h3>Escribe en números romanos</h3><div class="cards sm">`+[[19,'XIX'],[99,'XCIX'],[44,'XLIV'],[250,'CCL'],[63,'LXIII'],[2026,'MMXXVI']].map(([n,r])=>card(`<div class="big">${n}</div>${T(r)}`)).join('')+
+ `</div><h3>Responde</h3><div class="cards">${Q('Vivimos en el siglo veintiuno. Escríbelo en números romanos.',T('XXI'))}${Q('¿En qué año nació alguien si su año de nacimiento es MMXVII?',N(2017,'w'))}</div>`},
+{t:'Sumas y restas con números grandes',d:'Ordena bien las columnas: unidades bajo unidades, decenas bajo decenas, y así sucesivamente.',h:()=>`<div class="cards sm">`+
+ [[24568,13795,'+'],[45076,28349,'+'],[7896,15467,'+'],[63250,29875,'+'],[38409,46593,'+'],[52718,37486,'+'],[70000,34586,'−'],[85312,47659,'−'],[60405,28718,'−'],[93150,46287,'−'],[41006,17349,'−'],[58734,29865,'−']]
+ .map(([a,b,o],i)=>vop(ABC[i],fmt(a),fmt(b),o,o=='+'?a+b:a-b)).join('')+
+ `</div><h3>Problemas</h3><div class="cards">${Q('Un estadio tiene 45 000 asientos y se vendieron 38 650 entradas. ¿Cuántos asientos quedan libres?',N(6350,'w'))}${Q('Una ciudad tenía 27 845 habitantes y llegaron 3 980 más. ¿Cuántos habitantes tiene ahora?',N(31825,'w'))}</div>`},
+{t:'Multiplicación por dos cifras',d:'Multiplica primero por las unidades, luego por las decenas (deja un espacio a la derecha) y suma los productos parciales.',h:()=>
+ `<div class="note">Ejemplo: 34 × 12 → 34 × 2 = 68 · 34 × 10 = 340 · 68 + 340 = <b>408</b></div><div class="cards sm">`+
+ [[34,12],[56,23],[47,35],[128,24],[205,16],[73,48],[316,25],[89,67],[452,31]].map(([a,b],i)=>vop(ABC[i],a,b,'×',a*b)).join('')+'</div>'},
+{t:'División con residuo',d:'Divide y escribe el cociente (C) y el residuo (R). Comprueba: divisor × cociente + residuo = dividendo.',h:()=>
+ `<div class="note">Ejemplo: 87 ÷ 4 → C = 21 y R = 3, porque 4 × 21 + 3 = 87. Si la división es exacta, el residuo es 0.</div><div class="cards sm">`+
+ [[87,4],[156,6],[245,7],[398,5],[527,8],[714,3],[965,9],[836,7],[643,4]].map(([a,b],i)=>card(`<span class="lbl">${ABC[i]})</span><div class="dv"><span class="dd">${a}</span><span class="ds">${b}</span></div><div class="row cen">${L('C',N(Math.floor(a/b),'s'))}${L('R',N(a%b,'s'))}</div>`)).join('')+'</div>'},
+{t:'Múltiplos, divisores y números primos',d:'Un número primo solo tiene dos divisores: el 1 y él mismo. Si tiene más, es compuesto.',h:()=>{
+ const dv=n=>Array.from({length:n},(_,i)=>n%(i+1)?0:1).join('');
+ return `<h3>Escribe los 6 primeros múltiplos (sin contar el 0)</h3><div class="cards one">`+[4,6,7,9,12].map(n=>card(`<div class="row"><b class="big" style="min-width:40px">${n}</b>${[1,2,3,4,5,6].map(k=>N(n*k,'s')).join('')}</div>`)).join('')+
+ `</div><h3>Toca todos sus divisores</h3><div class="cards">`+[12,18,20,24,36].map(n=>card(`<b class="big">${n}</b><div class="paint nums" data-k="paint" data-a="${dv(n)}">${Array.from({length:n},(_,i)=>`<button type="button" class="c">${i+1}</button>`).join('')}</div>`)).join('')+
+ `</div><h3>¿Primo o compuesto?</h3><div class="cards xs">`+[7,9,13,21,29,35].map(n=>card(`<div class="big" style="text-align:center">${n}</div>${CH(dv(n).replace(/0/g,'').length==2?'primo':'compuesto',['primo','compuesto'],'txt')}`)).join('')+'</div>'}},
+{t:'Operaciones combinadas',d:'Respeta el orden de las operaciones para obtener el resultado correcto.',h:()=>
+ `<div class="note"><b>1.°</b> Paréntesis → <b>2.°</b> Multiplicaciones y divisiones (de izquierda a derecha) → <b>3.°</b> Sumas y restas</div><div class="cards md">`+
+ [['5 + 3 × 4',17],['(5 + 3) × 4',32],['20 − 12 ÷ 4',17],['36 ÷ (9 − 3)',6],['7 × 8 − 6 × 5',26],['100 − (25 + 15) × 2',20],['48 ÷ 6 + 9 × 3',35],['(18 − 6) ÷ 3 + 7',11],['9 × (12 − 7) + 15',60],['64 ÷ 8 × 2 − 10',6],['3 × (4 + 6) − 2 × 7',16],['81 ÷ 9 + 4 × (10 − 8)',17]]
+ .map(([q,a],i)=>card(`<span class="lbl">${i+1}</span><div class="row sb nw"><b class="big" style="font-size:20px">${q} =</b>${N(a)}</div>`)).join('')+'</div>'},
+{t:'Fracciones equivalentes',d:'Dos fracciones son equivalentes si representan la misma parte del entero. Multiplica o divide numerador y denominador por el mismo número.',h:()=>
+ `<div class="card"><div class="row nw">${fr(1,2)}<div style="flex:1">${fbarSvg(1,2)}</div></div><div class="row nw">${fr(2,4)}<div style="flex:1">${fbarSvg(2,4)}</div></div><div class="row nw">${fr(4,8)}<div style="flex:1">${fbarSvg(4,8)}</div></div><b>1/2 = 2/4 = 4/8 · Las tres barras tienen la misma parte pintada.</b></div>`+
+ `<h3>Completa para que sean equivalentes</h3><div class="cards sm">`+[[1,3,'?',6,2],[2,5,4,'?',10],[3,4,'?',12,9],[6,8,3,'?',4],[10,15,'?',3,2],[5,6,15,'?',18]]
+ .map(([a,b,c,d,x])=>card(`<div class="row nw cen big">${fr(a,b)}<span>=</span><span class="fr">${c=='?'?N(x,'s'):`<span>${c}</span>`}<i></i>${d=='?'?N(x,'s'):`<span>${d}</span>`}</span></div>`)).join('')+
+ `</div><h3>Simplifica hasta la fracción irreducible</h3><div class="cards sm">`+[[8,12,'2/3'],[15,20,'3/4'],[9,27,'1/3'],[14,21,'2/3'],[12,16,'3/4'],[18,24,'3/4']].map(([a,b,r])=>card(`<div class="row nw cen big">${fr(a,b)}<span>=</span>${frc(r)}</div>`)).join('')+'</div>'},
+{t:'Comparar y ordenar fracciones',d:'Mismo denominador: es mayor la que tiene mayor numerador. Mismo numerador: es mayor la que tiene menor denominador.',h:()=>
+ `<div class="cards sm">`+[[3,7,5,7],[2,3,2,5],[1,2,3,6],[4,9,1,3],[5,8,3,4],[7,10,4,5],[2,6,1,3],[9,12,2,3]].map(([a,b,c,d])=>{const x=a*d,y=c*b;
+ return card(`<div class="row nw cen">${fr(a,b)}${CH(x>y?'>':x<y?'<':'=',['>','<','='])}${fr(c,d)}</div>`)}).join('')+
+ `</div><div class="note"><b>Pista:</b> si los denominadores son distintos, busca fracciones equivalentes con el mismo denominador. Ejemplo: 3/4 = 6/8.</div><h3>Ordena de menor a mayor</h3><p class="lbl" style="margin:0 0 8px">Toca las fracciones en orden. Toca una casilla para quitarla.</p><div class="cards one">`+
+ [['3/8','1/8','7/8','5/8'],['2/3','2/9','2/5','2/7']].map(a=>card(ord(a,'<'))).join('')+'</div>'},
+{t:'Suma y resta de fracciones',d:'Con el mismo denominador, suma o resta los numeradores y conserva el denominador.',h:()=>{
+ const g=(a,b)=>b?g(b,a%b):a,ans=(n,d)=>{const k=g(n,d);return k>1?`${n}/${d}|${n/k}/${d/k}`:`${n}/${d}`};
+ const op=(a,b,d,o)=>card(`<div class="row nw cen big">${fr(a,d)}<span>${o}</span>${fr(b,d)}<span>=</span>${frc(ans(o=='+'?a+b:a-b,d))}</div>`);
+ return `<h3>Suma</h3><div class="cards sm">`+[[2,3,7],[5,1,9],[3,4,8],[1,2,5],[7,2,10]].map(([a,b,d])=>op(a,b,d,'+')).join('')+
+ `</div><h3>Resta</h3><div class="cards sm">`+[[6,2,7],[8,5,9],[11,7,12],[9,3,10],[5,1,6]].map(([a,b,d])=>op(a,b,d,'−')).join('')+
+ `</div><h3>Convierte a número mixto</h3><div class="note">Ejemplo: 7/4 → 7 ÷ 4 = 1 y sobran 3 → <b>1 entero y 3/4</b></div><div class="cards sm">`+[[7,4],[11,3],[9,2],[13,5]].map(([n,d])=>card(`<div class="row nw cen big">${fr(n,d)}<span>=</span>${N(Math.floor(n/d),'s')}${frc(`${n%d}/${d}`)}</div>`)).join('')+
+ `</div><h3>Problemas</h3><div class="cards">${Q('Pinté 3/8 de una pared en la mañana y 4/8 en la tarde. ¿Qué fracción de la pared pinté?',frc('7/8'))}${Q('Tenía 5/6 de una torta y comí 2/6. ¿Qué fracción de la torta queda?',frc('3/6|1/2'))}</div>`}},
+{t:'Números decimales',d:'Un décimo (0,1) es una de 10 partes iguales. Un centésimo (0,01) es una de 100 partes iguales.',h:()=>
+ `<div class="note">Ejemplo: <b>0,5</b> = 5/10 → «cinco décimos» · <b>2,7</b> = 27/10 → «dos enteros siete décimos»</div><h3>Completa la tabla</h3><div class="cards">`+
+ [['0,3','3/10','tres décimos'],['0,45','45/100|9/20','cuarenta y cinco centésimos'],['2,7','27/10','dos enteros siete décimos|dos enteros y siete décimos|dos coma siete|veintisiete décimos'],
+  ['1,08','108/100|27/25','un entero ocho centésimos|un entero y ocho centésimos|uno coma cero ocho|ciento ocho centésimos'],['3,25','325/100|13/4','tres enteros veinticinco centésimos|tres enteros y veinticinco centésimos|tres coma veinticinco|trescientos veinticinco centésimos']]
+ .map(([d,f,w])=>card(`<div class="row nw"><span class="big">${d}</span><span class="lbl">Fracción</span>${frc(f)}</div>${L('Se lee',T(w))}`)).join('')+
+ `</div><h3>Compara con > < =</h3><div class="cards sm">`+[['0,5','0,45'],['3,07','3,7'],['1,2','1,19'],['0,60','0,6']].map(([a,b])=>{const x=+a.replace(',','.'),y=+b.replace(',','.');
+ return card(`<div class="row sb nw"><span class="big" style="${NUM}">${a}</span>${CH(x>y?'>':x<y?'<':'=',['>','<','='])}<span class="big" style="${NUM}">${b}</span></div>`)}).join('')+'</div>'},
+{t:'Suma y resta de decimales',d:'Alinea las comas una debajo de otra. Si faltan cifras, completa con ceros. La coma del resultado va en la misma columna.',h:()=>`<div class="cards sm">`+
+ [['4,35','2,48','+'],['12,60','5,75','+'],['8,09','3,96','+'],['25,50','14,85','+'],['7,40','2,15','−'],['15,00','6,35','−'],['9,25','4,78','−'],['30,50','12,75','−']]
+ .map(([a,b,o],i)=>{const x=+a.replace(',','.'),y=+b.replace(',','.');return vop(ABC[i],a,b,o,dec(o=='+'?x+y:x-y))}).join('')+
+ `</div><h3>Escríbelas en columna y resuelve</h3><div class="cards md">`+[['3,5 + 1,25','4,75'],['10 − 2,75','7,25'],['6,8 + 0,45','7,25'],['4,2 − 1,05','3,15']].map(([q,a])=>card(`<div class="row sb nw"><b class="big" style="font-size:20px">${q} =</b>${N(a,'w')}</div>`)).join('')+
+ `</div><h3>Problema</h3><div class="cards">${Q('Compré un cuaderno de S/ 4,50 y un lapicero de S/ 1,80. Pagué con S/ 10. ¿Cuánto me dieron de vuelto?',`<div class="row">S/ ${N('3,7','w')}</div>`)}</div>`},
+{t:'Clasificación de triángulos',d:'Clasifica cada triángulo según sus lados y según sus ángulos. Recuerda: los ángulos de un triángulo suman 180°.',h:()=>
+ `<div class="note"><b>Por sus lados:</b> equilátero (3 iguales), isósceles (2 iguales), escaleno (todos distintos).<br><b>Por sus ángulos:</b> acutángulo (3 agudos), rectángulo (1 recto), obtusángulo (1 obtuso).</div><div class="cards">`+
+ [['4 cm, 4 cm, 4 cm','60°, 60°, 60°',60,60,'equilátero','acutángulo'],['3 cm, 3 cm, 4,2 cm','90°, 45°, 45°',90,45,'isósceles','rectángulo'],['3 cm, 4 cm, 6,3 cm','25°, 35°, 120°',25,35,'escaleno','obtusángulo'],
+  ['5 cm, 5 cm, 4 cm','70°, 70°, 40°',70,70,'isósceles','acutángulo'],['3 cm, 4 cm, 5 cm','90°, 37°, 53°',90,37,'escaleno','rectángulo'],['4 cm, 4 cm, 6,9 cm','30°, 30°, 120°',30,30,'isósceles','obtusángulo']]
+ .map(([l,g,a,b,s,k],i)=>card(`<div class="row nw"><div style="flex:0 0 120px">${tri(a,b,i%2?'#fbd5c9':'#dce7f3')}</div><span><b>Lados:</b> ${l}<br><b>Ángulos:</b> ${g}</span></div><span class="lbl">Según sus lados</span>${CH(s,['equilátero','isósceles','escaleno'],'txt')}<span class="lbl">Según sus ángulos</span>${CH(k,['acutángulo','rectángulo','obtusángulo'],'txt')}`)).join('')+'</div>'},
+{t:'Cuadriláteros y polígonos',d:'Elige el nombre de cada cuadrilátero. Observa los lados paralelos y los ángulos rectos.',h:()=>{
+ const B=['cuadrado','rectángulo','rombo','romboide','trapecio','trapezoide'];
+ const Fg=[[[[0,0],[1,0],[1,1],[0,1]],'#dce7f3','cuadrado',2,4],[[[0,0],[1.9,0],[1.9,1],[0,1]],'#fbd5c9','rectángulo',2,4],[[[.5,0],[1,.6],[.5,1.2],[0,.6]],'#dce7f3','rombo',2,0],
+  [[[.5,0],[2,0],[1.5,1],[0,1]],'#fbd5c9','romboide',2,0],[[[.5,0],[1.5,0],[2,1],[0,1]],'#dce7f3','trapecio',1,0],[[[0,.9],[.46,0],[1.73,.27],[2,1]],'#fbd5c9','trapezoide',0,0]];
+ return `<div class="note"><b>Banco:</b> cuadrado · rectángulo · rombo · romboide · trapecio · trapezoide</div><div class="cards">`+
+ Fg.map(([p,c,n,par,rec])=>card(`<div class="row cen">${svgFit(p,c)}</div>${L('Nombre',SEL(n,B))}<div class="row">${L('Pares de lados paralelos',N(par,'s'))}${L('Ángulos rectos',N(rec,'s'))}</div>`)).join('')+
+ `</div><h3>Polígonos regulares: escribe cuántos lados tienen y su nombre</h3><div class="cards xs">`+[[5,'pentágono'],[6,'hexágono'],[7,'heptágono'],[8,'octágono']].map(([n,w],i)=>card(`<div class="row cen">${ngon(n,i%2?'#fbd5c9':'#dce7f3')}</div>${L('Lados',N(n,'s'))}${L('Nombre',T(w))}`)).join('')+'</div>'}},
+{t:'Perímetro y área en la cuadrícula',d:'Cada cuadradito mide 1 cm de lado y tiene 1 cm² de área. Cuenta para hallar el área y el perímetro de cada figura.',h:()=>{
+ const G=[['A','#dce7f3',[[1,1,4,3]]],['B','#fbd5c9',[[6,1,3,3]]],['C','#fde68a',[[10,1,2,3],[10,4,4,2]]],['D','#c7f0d8',[[15,1,2,6]]],['E','#e9d5ff',[[1,6,6,2]]]];
+ let s='<svg viewBox="0 0 182 92" width="100%" style="max-width:640px;display:block" role="img" aria-label="Cuadrícula con las figuras A, B, C, D y E">';
+ G.forEach(([n,c,R])=>R.forEach(([x,y,w,h])=>s+=`<rect x="${1+x*10}" y="${1+y*10}" width="${w*10}" height="${h*10}" fill="${c}"/>`));
+ for(let i=0;i<=18;i++)s+=`<line x1="${1+i*10}" y1="1" x2="${1+i*10}" y2="91" stroke="var(--line)" stroke-width=".6"/>`;
+ for(let j=0;j<=9;j++)s+=`<line x1="1" y1="${1+j*10}" x2="181" y2="${1+j*10}" stroke="var(--line)" stroke-width=".6"/>`;
+ [['A',3,2.6],['B',7.5,2.6],['C',11,3.6],['D',16,4.1],['E',4,7.1]].forEach(([n,x,y])=>s+=`<text x="${1+x*10}" y="${1+y*10}" font-size="9" font-weight="700" fill="#0b2545" text-anchor="middle" font-family="Fredoka,sans-serif">${n}</text>`);
+ s+='</svg>';
+ return card(`<div class="svgw">${s}</div>`)+`<h3>Completa</h3><div class="cards sm">`+[['A',12,14],['B',9,12],['C',14,18],['D',12,16],['E',12,16]].map(([n,a,p])=>card(`<b class="big">${n}</b><div class="row">${L('Área (cm²)',N(a,'s'))}${L('Perímetro (cm)',N(p,'s'))}</div>`)).join('')+
+ `</div><h3>Usa las fórmulas: área = largo × ancho; perímetro = suma de los lados</h3><div class="cards">${Q('Un rectángulo mide 8 cm de largo y 5 cm de ancho. ¿Cuál es su área?',`<div class="row">${N(40,'w')} cm²</div>`)}`+
+ `${Q('¿Qué figuras tienen la misma área pero distinto perímetro? Toca todas las que correspondan.',`<div class="paint multi" data-k="paint" data-a="10011">${'ABCDE'.split('').map(x=>`<button type="button" class="c">${x}</button>`).join('')}</div>`)}${Q('Un terreno rectangular mide 20 m por 15 m. ¿Cuál es su área en m²?',`<div class="row">${N(300,'w')} m²</div>`)}</div>`}},
+{t:'Coordenadas en la cuadrícula',d:'Para ubicar un punto, primero avanza en horizontal (x) y luego en vertical (y): A(x, y).',h:()=>{
+ const P=[['A',2,3],['B',5,7],['C',8,2],['D',1,9],['E',6,5],['F',9,8]];
+ return `<div class="cards"><div class="card"><div class="plane">${planeSvg(P)}</div></div><div class="card"><b>Escribe las coordenadas</b>`+
+ P.map(([n,x,y])=>`<div class="row nw big" style="font-size:22px"><span style="min-width:30px">${n}</span>(${N(x,'xs')},${N(y,'xs')})</div>`).join('')+`</div></div>`+
+ `<h3>Ubica y une los puntos</h3><div class="note">Toca la cuadrícula para ubicar los puntos <b>P(3, 1)</b>, <b>Q(7, 1)</b>, <b>R(7, 4)</b> y <b>S(3, 4)</b> en ese orden. Se unirán solos. Toca un punto otra vez para quitarlo.</div>`+
+ `<div class="cards"><div class="card"><div class="plane" data-k="pts" data-a="3,1;7,1;7,4;3,4"></div></div><div class="cards one">${Q('¿Qué figura se forma?',SEL('rectángulo',['triángulo','cuadrado','rectángulo','rombo','trapecio']))}${Q('¿Cuántas unidades mide el lado PQ?',N(4,'s'))}${Q('¿Qué punto está más a la derecha de todos: A, B, C, D, E o F?',CH('F',['A','B','C','D','E','F']))}</div></div>`}},
+{t:'Conversión de unidades de medida',d:'Para pasar a una unidad menor, multiplica. Para pasar a una unidad mayor, divide.',h:()=>
+ `<div class="note"><b>1 km = 1000 m</b> · <b>1 m = 100 cm</b> · <b>1 cm = 10 mm</b> · <b>1 kg = 1000 g</b> · <b>1 L = 1000 mL</b> · <b>1 h = 60 min</b> · <b>1 min = 60 s</b></div><h3>Convierte</h3><div class="cards md">`+
+ [['3 km =','3000','m'],['2,5 km =','2500','m'],['4500 m =','4,5','km'],['7 m =','700','cm'],['350 cm =','3,5','m'],['12 cm =','120','mm'],['5 kg =','5000','g'],['2500 g =','2,5','kg'],['3 L =','3000','mL'],['750 mL + 250 mL =','1','L'],['3 h =','180','min'],['2 min 15 s =','135','s']]
+ .map(([q,a,u])=>card(`<div class="row sb nw"><b class="big" style="font-size:19px">${q}</b><span class="row nw">${N(a,'w')} ${u}</span></div>`)).join('')+
+ `</div><h3>Problemas</h3><div class="cards">${Q('Una botella tiene 1,5 L de jugo. ¿Cuántos vasos de 250 mL se pueden llenar?',`<div class="row">${N(6,'w')} vasos</div>`)}${Q('Corrí 2 km y 750 m. ¿Cuántos metros corrí en total?',`<div class="row">${N(2750,'w')} m</div>`)}`+
+ `${Q('Un paquete pesa 1 kg 300 g y otro 850 g. ¿Cuántos gramos pesan juntos?',`<div class="row">${N(2150,'w')} g</div>`)}${Q('Una clase dura 45 minutos. ¿Cuántos minutos duran 4 clases? ¿Son más o menos de 3 horas?',`<div class="row">${N(180,'w')} minutos</div>${CH('Justo 3 horas',['Más','Menos','Justo 3 horas'],'txt')}`)}</div>`},
+{t:'El tiempo: horarios y duración',d:'Lee el horario de la excursión. Calcula cuánto dura cada actividad.',h:()=>{
+ const R=[['Salida del colegio','7:45'],['Llegada al museo','9:10'],['Recorrido guiado','9:20','11:05'],['Taller de ciencias','11:15','12:30'],['Almuerzo','12:30','13:15'],['Regreso al colegio','13:30','15:40']];
+ const mins=t=>{const [h,m]=t.split(':').map(Number);return h*60+m};
+ return `<div class="cards one">`+R.map(([n,a,b])=>{let dur='';if(b){const d=mins(b)-mins(a),h=Math.floor(d/60);dur=`<span class="row nw">${N(h?String(h):'0|','xs')} h ${N(d%60,'s')} min</span>`}
+ return card(`<div class="row sb"><b style="min-width:150px">${n}</b><span class="lbl">Inicio <b class="big" style="font-size:20px;color:var(--ink)">${a}</b></span><span class="lbl">Fin <b class="big" style="font-size:20px;color:var(--ink)">${b||'—'}</b></span>${b?L('Duración',dur):''}</div>`)}).join('')+
+ `</div><div class="note">13:15 = 1:15 p. m. · 15:40 = 3:40 p. m.</div><h3>Responde</h3><div class="cards">${Q('¿Cuánto tiempo duró el viaje del colegio al museo?',`<span class="row nw">${N(1,'xs')} h ${N(25,'s')} min</span>`)}${Q('¿Qué actividad duró más tiempo?',SEL('Regreso al colegio',['Recorrido guiado','Taller de ciencias','Almuerzo','Regreso al colegio']))}`+
+ `${Q('¿Cuántos minutos duró el almuerzo?',`<div class="row">${N(45,'w')} minutos</div>`)}${Q('Si el bus se retrasa 25 minutos al volver, ¿a qué hora llega al colegio?',TM('16:05'))}</div>`+
+ `<h3>Equivalencias de tiempo</h3><div class="cards md">${card(`<div class="row nw big" style="font-size:20px">90 min = ${N(1,'xs')} h ${N(30,'s')} min</div>`)}`+[['3 semanas =',21,'días'],['2 años y medio =',30,'meses'],['1 siglo =',100,'años']].map(([q,a,u])=>card(`<div class="row sb nw"><b class="big" style="font-size:19px">${q}</b><span class="row nw">${N(a,'s')} ${u}</span></div>`)).join('')+'</div>'}},
+{t:'Estadística: tabla de frecuencias',d:'Se preguntó a 30 estudiantes por su deporte favorito. Cuenta los datos, completa la tabla, pinta el gráfico y responde.',h:()=>{
+ const D='F V B F N V A F V F B N V F A V B F N V F B N V A F V F B N'.split(' ');
+ const K=[['F','Fútbol'],['V','Vóley'],['B','Básquet'],['N','Natación'],['A','Atletismo']],c=k=>D.filter(x=>x==k).length;
+ return `<div class="card"><div class="tally">${D.map(x=>`<span>${x}</span>`).join('')}</div><span class="lbl">F = fútbol · V = vóley · B = básquet · N = natación · A = atletismo</span></div>`+
+ `<h3>Tabla de frecuencias</h3><table class="tb"><tr><th>Deporte</th><th>Frecuencia</th></tr>${K.map(([k,n])=>`<tr><td>${n}</td><td>${N(c(k),'s')}</td></tr>`).join('')}<tr><th>Total</th><th>30</th></tr></table>`+
+ `<h3>Pinta el gráfico de barras</h3><p class="lbl" style="margin:0 0 8px">Toca la casilla hasta donde llega cada barra.</p><div class="card"><div class="bars"><div class="yax">${Array.from({length:10},(_,i)=>`<span>${10-i}</span>`).join('')}</div>`+
+ K.map(([k,n])=>`<div class="bcol"><div class="vbar" data-k="bar" data-a="${c(k)}">${Array.from({length:10},(_,i)=>`<button type="button" class="bc" data-h="${10-i}" aria-label="${n}: ${10-i}"></button>`).join('')}</div><span>${n}</span></div>`).join('')+`</div></div>`+
+ `<h3>Responde</h3><div class="cards">${Q('¿Cuál es la moda (el deporte que más se repite)?',SEL('Fútbol',K.map(x=>x[1])))}${Q('¿Cuántos estudiantes más prefieren fútbol que atletismo?',N(6,'s'))}`+
+ `${Q('¿Qué deportes tienen la misma frecuencia? Toca todos los que correspondan.',`<div class="paint multi" data-k="paint" data-a="00110">${K.map(x=>`<button type="button" class="c">${x[1]}</button>`).join('')}</div>`)}`+
+ `${Q('¿Qué fracción del total prefiere vóley? Simplifícala.',frc('4/15'))}${Q('Si se suman 5 estudiantes que prefieren natación, ¿cambia la moda?',CH('Sí',['Sí','No'],'txt'))}</div>`}},
+{t:'Probabilidad: seguro, posible o imposible',d:'En la bolsa hay 5 bolas rojas, 3 azules y 2 verdes. Se saca una bola sin mirar.',h:()=>
+ `<div class="note"><b>Seguro:</b> siempre ocurre. <b>Posible:</b> puede ocurrir o no. <b>Imposible:</b> nunca ocurre.<br><span style="font-size:26px;letter-spacing:2px">🔴🔴🔴🔴🔴🔵🔵🔵🟢🟢</span><br>Rojas: 5 · Azules: 3 · Verdes: 2</div><div class="cards md">`+
+ [['Sacar una bola roja','posible'],['Sacar una bola amarilla','imposible'],['Sacar una bola de color rojo, azul o verde','seguro'],['Sacar una bola verde','posible'],['Al lanzar un dado, sale un número menor que 7','seguro'],['Al lanzar un dado, sale el número 8','imposible']]
+ .map(([q,a])=>Q(q,CH(a,['seguro','posible','imposible'],'txt'))).join('')+
+ `</div><h3>Responde</h3><div class="cards">${Q('¿Qué color es más probable sacar?',CH('rojo',['rojo','azul','verde'],'txt'))}${Q('¿Qué color es menos probable sacar?',CH('verde',['rojo','azul','verde'],'txt'))}`+
+ `${Q('¿Cuántas bolas azules hay de un total de 10? Escríbelo como fracción.',frc('3/10'))}${Q('¿Cuántas bolas verdes hay que agregar para que verde y azul sean igual de probables?',N(1,'s'))}</div>`},
+{t:'Patrones, máquinas y ecuaciones',d:'Cada máquina aplica una regla al número que entra. Completa las tablas y resuelve las ecuaciones.',h:()=>
+ `<div class="cards sm">`+[['× 3 + 2',x=>x*3+2,[1,4,7,10],11],['× 5 − 4',x=>x*5-4,[2,3,6,9],10],['÷ 2 + 6',x=>x/2+6,[4,10,16,30],40]].map(([r,f,ins,last])=>
+ card(`<b class="big" style="font-size:20px">Regla: ${r}</b><table class="tb"><tr><th>Entra</th><th>Sale</th></tr>${ins.map(x=>`<tr><td><b>${x}</b></td><td>${N(f(x),'s')}</td></tr>`).join('')}<tr><td>${N(last,'s')}</td><td><b>${f(last)}</b></td></tr></table>`)).join('')+
+ `</div><h3>Si n = 6, calcula</h3><div class="cards md">`+[['4 × n',24],['n + 15',21],['50 − 3 × n',32],['n × n − 10',26]].map(([q,a])=>card(`<div class="row sb nw"><b class="big" style="font-size:20px">${q} =</b>${N(a)}</div>`)).join('')+
+ `</div><h3>Resuelve las ecuaciones</h3><div class="cards md">`+[['x + 37 = 100',63],['4 × x = 52',13],['x − 125 = 280',405],['x ÷ 6 = 9',54]].map(([q,a])=>card(`<b class="big" style="font-size:20px">${q}</b><div class="row nw big" style="font-size:20px">x = ${N(a,'w')}</div>`)).join('')+'</div>'},
+{t:'Problemas de varios pasos',d:'Organiza los datos, decide qué operaciones necesitas y escribe la respuesta completa. Toca las operaciones que usas.',h:()=>
+ `<div class="cards">`+[['Una escuela compró 24 cajas de 36 lápices y repartió 650. ¿Cuántos lápices quedan?','0110',N(214,'w')+' lápices'],['Un bus hace 4 viajes al día con 48 pasajeros en cada viaje. ¿Cuántos pasajeros lleva en 6 días?','0010',N(1152,'w')+' pasajeros'],
+  ['Rosa ahorra S/ 15 por semana. ¿Cuántas semanas necesita para comprar una bicicleta de S/ 285?','0001|1000',N(19,'w')+' semanas'],['Un terreno rectangular mide 25 m por 18 m. ¿Cuántos metros de alambre se necesitan para cercarlo con 3 vueltas?','1010',N(258,'w')+' m'],
+  ['En una granja hay 156 gallinas y 3/4 de ellas ponen huevos. ¿Cuántas gallinas ponen huevos?','0011',N(117,'w')+' gallinas'],['Pedro compró 3 kg de arroz a S/ 4,50 el kilo y pagó con S/ 20. ¿Cuánto recibió de vuelto?','0110','S/ '+N('6,5','w')],
+  ['Un tren sale a las 8:45 y el viaje dura 3 h 35 min. ¿A qué hora llega?','1000','Llega a las '+TM('12:20')],['Se reparten 1250 hojas en paquetes de 8. ¿Cuántos paquetes completos se forman y cuántas hojas sobran?','0001',L('Paquetes',N(156,'w'))+L('Sobran',N(2,'s'))],
+  ['Lucía tiene el triple de la edad de su hermano, que tiene 9 años. ¿Cuántos años tendrá Lucía dentro de 5 años?','1010',N(32,'w')+' años']]
+ .map(([q,o,a],i)=>card(`<span><b>${i+1}.</b> ${q}</span><div class="row"><span class="lbl">Operaciones</span><div class="ops" data-k="paint" data-a="${o}">${['+','−','×','÷'].map(x=>`<button type="button" class="c" aria-label="${x}">${x}</button>`).join('')}</div></div><div class="row"><span class="lbl">Respuesta</span>${a}</div>`)).join('')+'</div>'},
+{t:'Reto matemático final',d:'¡Demuestra todo lo que aprendiste en este tomo! Resuelve cada ejercicio con calma.',h:()=>
+ `<div class="cards">`+[['Escribe con cifras: setenta mil cuatrocientos dos.',N(70402,'w')],['Redondea 48 653 al millar.',N(49000,'w')],['Escribe XLIX en números arábigos.',N(49,'w')],['Resuelve: 36 482 + 27 959 =',N(64441,'w')],['Resuelve: 50 000 − 23 768 =',N(26232,'w')],
+ ['Resuelve: 248 × 36 =',N(8928,'w')],['Divide 845 ÷ 7. Escribe el cociente y el residuo.',`<div class="row">${L('Cociente',N(120,'w'))}${L('Residuo',N(5,'s'))}</div>`],['Resuelve: 6 + 4 × (9 − 3) =',N(30,'w')],['Simplifica la fracción 18/24.',frc('3/4')],['Resuelve: 3/10 + 4/10 =',frc('7/10')],
+ ['Resuelve: 2,75 + 1,6 =',N('4,35','w')],['Halla el área de un rectángulo de 9 cm por 6 cm.',`<div class="row">${N(54,'w')} cm²</div>`],['¿El número 29 es primo o compuesto?',CH('primo',['primo','compuesto'],'txt')],['En una bolsa hay 4 bolas rojas y 1 azul. ¿Qué color es más probable sacar?',CH('rojo',['rojo','azul'],'txt')]]
+ .map(([q,h],i)=>card(`<span><b>Reto ${i+1}.</b> ${q}</span>${h}`)).join('')+'</div>'}
+];
+const NF=F.length;
+function fbarSvg(n,d){return `<svg viewBox="0 0 202 32" width="100%" style="max-width:220px;display:block" aria-hidden="true">${Array.from({length:d},(_,i)=>`<rect x="${1+i*200/d}" y="1" width="${200/d}" height="30" fill="${i<n?'#e4572e':'var(--card)'}" stroke="var(--navy)" stroke-width="2"/>`).join('')}</svg>`}
+/* ordenar: a = números o fracciones escritas como "3/8"; s = '<' (menor a mayor) o '>' */
+function ord(a,s){const v=x=>typeof x=='number'?x:x.split('/').reduce((p,q)=>p/q),lab=x=>typeof x=='number'?fmt(x):fr(...x.split('/'));
+ const r=[...a].sort((x,y)=>s=='<'?v(x)-v(y):v(y)-v(x));
+ return `<div class="ord" data-k="ord" data-a="${r.join(',')}"><div class="row">${a.map(n=>`<button type="button" class="oc" data-n="${n}">${lab(n)}</button>`).join('')}</div><div class="slots">${r.map((_,i)=>(i?`<span class="sg">${s}</span>`:'')+`<button type="button" class="slot" aria-label="casilla"></button>`).join('')}</div></div>`}
+
+/* ---------- leer, escribir y corregir respuestas ---------- */
+// sin tildes, sin mayúsculas; coma decimal = punto; espacios ordenados
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[−–]/g,'-').replace(/(\d),(\d)/g,'$1.$2').replace(/\s*\/\s*/g,'/').replace(/[\s  ]+/g,' ').trim();
+const tm=s=>{s=norm(s);if(!s)return null;let m=s.match(/^(\d{1,2})(?:\s*[:.h]\s*(\d{1,2}))?(.*)$/);if(!m)return null;let h=+m[1]%12,mi=m[2]!=null?+m[2]:0;if(/media/.test(m[3]))mi=30;else if(/cuarto/.test(m[3]))mi=15;return h*60+mi};
+const sortPts=s=>s.split(';').filter(Boolean).sort().join(';');
+function getV(el){
+ const k=el.dataset.k;
+ if(el.matches('input,select'))return el.value;
+ if(k=='ch')return el.dataset.v||'';
+ if(k=='paint'||k=='cnt')return $$('.c',el).map(c=>c.classList.contains('on')?1:0).join('');
+ if(k=='ord')return $$('.slot',el).map(s=>s.dataset.v||'').join(',');
+ if(k=='frc'){const v=$$('input',el).map(i=>i.value.trim());return v.join('')?v.join('/'):''}
+ if(k=='bar')return String($$('.bc.on',el).length);
+ if(k=='pts')return el.dataset.v||'';
+}
+function setV(el,v){
+ const k=el.dataset.k;if(v==null)return;
+ if(el.matches('input,select')){el.value=v;return}
+ if(k=='ch'){el.dataset.v=v;$$('button',el).forEach(b=>b.classList.toggle('on',b.dataset.v==v));return}
+ if(k=='paint'||k=='cnt'){$$('.c',el).forEach((c,i)=>c.classList.toggle('on',v[i]=='1'));return}
+ if(k=='ord'){const a=v.split(',');$$('.slot',el).forEach((s,i)=>{s.dataset.v=a[i]||'';const b=$$('.oc',el).find(x=>x.dataset.n==a[i]);s.innerHTML=a[i]&&b?b.innerHTML:''});$$('.oc',el).forEach(b=>b.classList.toggle('used',a.includes(b.dataset.n)));return}
+ if(k=='frc'){const a=v.split('/');$$('input',el).forEach((i,j)=>i.value=a[j]||'');return}
+ if(k=='bar'){$$('.bc',el).forEach(b=>b.classList.toggle('on',+b.dataset.h<=+v));return}
+ if(k=='pts'){el.dataset.v=v;drawPts(el);return}
+}
+function right(el,v){
+ const k=el.dataset.k,a=el.dataset.a,alts=a.split('|');
+ if(v===''&&alts.includes(''))return true;                       // casilla que puede quedar vacía (un 0 a la izquierda)
+ if(k=='time')return tm(v)!=null&&tm(v)==tm(a);
+ if(k=='cnt')return v.split('').filter(x=>x=='1').length==+a;
+ if(k=='bar')return v==a;
+ if(k=='pts')return sortPts(v)==sortPts(a);
+ if(['paint','ord','ch'].includes(k))return alts.includes(v);
+ v=String(v).trim();
+ if(/^\d+$/.test(alts[0]))v=v.replace(/[\s.  ]/g,'');   // acepta 1 000 o 1.000
+ else if(/^\d+,\d+$/.test(alts[0])){                               // decimales: acepta 6,5 · 6,50 · 6.5
+  const w=v.replace(/[\s ]/g,'');if(!/^\d*[.,]?\d+$/.test(w))return false;const x=parseFloat(w.replace(',','.'));
+  return alts.some(y=>Math.abs(parseFloat(y.replace(',','.'))-x)<1e-9)}
+ return v!==''&&alts.some(x=>norm(x)==norm(v));
+}
+function drawPts(el){
+ if(!el.querySelector('svg'))el.innerHTML=planeSvg()+Array.from({length:121},(_,i)=>{const x=i%11,y=Math.floor(i/11);return `<button type="button" class="pt" data-p="${x},${y}" aria-label="punto (${x}, ${y})" style="left:${PX(x)/1.2}%;top:${PY(y)/1.2}%"></button>`}).join('');
+ const L=(el.dataset.v||'').split(';').filter(Boolean);
+ $$('.pt',el).forEach(b=>b.classList.toggle('on',L.includes(b.dataset.p)));
+ $('.poly',el).setAttribute('points',L.length>1?L.map(p=>{const [x,y]=p.split(',').map(Number);return PX(x)+','+PY(y)}).join(' '):'');
+}
+
+/* ---------- estado y pantallas ---------- */
+let cur=0;
+const fields=()=>$$('[data-a]',$('#fbody'));
+function store(){if(!cur)return;const f=S.f[cur]=S.f[cur]||{};f.v=fields().map(getV);save()}
+const stars=n=>`<span class="st" aria-label="${n} de 3 estrellas">${'★'.repeat(n)}<i>${'★'.repeat(3-n)}</i></span>`;
+const totalStars=()=>Object.values(S.f).reduce((s,f)=>s+(f.s||0),0);
+
+function home(){
+ cur=0;document.title=`SmartMat ${TOMO} · ${EDAD}`;
+ const ts=totalStars(),done=Object.values(S.f).filter(f=>f.s).length;
+ $('#app').innerHTML=`<section class="hero"><i class="c1"></i><i class="c2"></i><div class="syms" aria-hidden="true">${[['+',6,14],['×',40,6],['÷',60,74],['%',14,78],['½',84,82],['π',34,64]].map(([c,x,y])=>`<span style="left:${x}%;top:${y}%">${c}</span>`).join('')}</div><div class="wrap">
+ <div class="brand">Smart<b>Mat</b> Education</div>
+ <div class="tomo">${TOMO.toUpperCase()}</div><h1>Matemáticas</h1>
+ <p>Números hasta 100 000, operaciones, fracciones y decimales, geometría, medida, estadística y probabilidad.</p>
+ <div class="who"><span class="tag">${EDAD} · 4.º grado</span><span class="sm-user">Hola, <b>${esc(S.name)}</b><a class="sm-outb" href="../index.html#tomos">← Mis tomos</a><button type="button" class="sm-outb" id="out">Cerrar sesión</button></span></div>
+ <div class="prog"><b>${done} de ${NF} fichas · ${ts} ★</b><div class="pbar"><i style="width:${done/NF*100}%"></i></div></div>
+ </div></section>
+ <div class="wrap"><div class="grid">${F.map((f,i)=>{const s=S.f[i+1]?.s||0;return `<button type="button" class="tile${s?' done':''}" data-go="${i+1}"><span class="num">${i+1}</span><span><b>${f.t}</b>${stars(s)}</span></button>`}).join('')}</div>
+ <p class="foot">Tus respuestas se guardan en tu cuenta: entra desde cualquier celular o computadora.</p></div>`;
+}
+function ficha(n){
+ cur=n;const f=F[n-1];document.title=`Ficha ${n} · ${f.t}`;
+ $('#app').innerHTML=`<header class="top"><div class="wrap"><button class="back" data-go="0">← Fichas</button><span class="brand">Smart<b>Mat</b> · ${TOMO}${S.name?' · '+esc(S.name):''}</span></div></header>
+ <div class="wrap"><div class="fh"><span class="num">${n}</span><h2>${f.t}</h2></div><p class="ins">${f.d}</p><div id="fbody">${f.h()}</div>
+ <div class="nav">${n>1?`<button class="ghostb" data-go="${n-1}">← Ficha ${n-1}</button>`:'<span></span>'}${n<NF?`<button class="ghostb" data-go="${n+1}">Ficha ${n+1} →</button>`:'<button class="ghostb" data-go="0">Ver todas →</button>'}</div></div>
+ <div class="dock"><div class="wrap"><button class="go" id="chk">Comprobar</button><span class="res" id="res" aria-live="polite">${S.f[n]?.s?`Tu mejor resultado: ${stars(S.f[n].s)}`:''}</span><button class="ghostb" id="clr">Borrar</button></div></div>`;
+ $$('[data-k=pts]').forEach(drawPts);
+ const sv=S.f[n]?.v;if(sv)fields().forEach((el,i)=>setV(el,sv[i]));
+ window.scrollTo(0,0);
+}
+function check(){
+ const fs=fields();let ok=0;
+ fs.forEach(el=>{const g=right(el,getV(el));ok+=g;el.classList.toggle('ok',g);el.classList.toggle('bad',!g)});
+ const p=ok/fs.length,s=p==1?3:p>=.8?2:p>=.5?1:0,f=S.f[cur]=S.f[cur]||{};
+ f.s=Math.max(f.s||0,s);store();
+ const r=$('#res');r.className='res'+(p==1?' ok2':'');
+ r.innerHTML=(p==1?'¡Excelente! Todo correcto ':p>=.8?'¡Muy bien! ':p>=.5?'¡Vas bien! Revisa lo rojo. ':'Sigue intentando. Revisa lo rojo. ')+`<br>${ok} de ${fs.length} ${stars(s)}`;
+ const b=$('#fbody .bad');if(b&&p<1)b.scrollIntoView({block:'center',behavior:'smooth'});
+}
+const clearMarks=el=>{const c=el.closest('[data-a]')||el;c.classList.remove('ok','bad')};
+
+/* ---------- eventos ---------- */
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.go!=null){const g=+t.dataset.go;location.hash=g?'ficha-'+g:'inicio';return}
+ if(t.id=='out')return SM.logout();
+ if(t.id=='chk')return check();
+ if(t.id=='clr'){fields().forEach(el=>{clearMarks(el);setV(el,'')});$('#res').textContent='';store();return}
+ const p=t.parentElement;
+ if(p.dataset.k=='ch'){setV(p,p.dataset.v==t.dataset.v?'':t.dataset.v);clearMarks(p);return store()}
+ const pt=t.closest('[data-k=paint],[data-k=cnt]');if(pt&&t.classList.contains('c')){t.classList.toggle('on');clearMarks(pt);return store()}
+ const br=t.closest('[data-k=bar]');if(br){const h=+t.dataset.h;setV(br,String(+getV(br)==h?h-1:h));clearMarks(br);return store()}
+ const pl=t.closest('[data-k=pts]');if(pl){const L=(pl.dataset.v||'').split(';').filter(Boolean),q=t.dataset.p,i=L.indexOf(q);i<0?L.push(q):L.splice(i,1);setV(pl,L.join(';'));clearMarks(pl);return store()}
+ const od=t.closest('[data-k=ord]');if(od){
+  if(t.classList.contains('oc')&&!t.classList.contains('used')){const s=$$('.slot',od).find(x=>!x.dataset.v);if(s){s.dataset.v=t.dataset.n;s.innerHTML=t.innerHTML;t.classList.add('used')}}
+  else if(t.classList.contains('slot')&&t.dataset.v){const c=$$('.oc',od).find(b=>b.dataset.n==t.dataset.v);c&&c.classList.remove('used');t.dataset.v='';t.innerHTML=''}
+  clearMarks(od);return store()}
+});
+document.addEventListener('input',e=>{if(e.target.closest('#fbody')){clearMarks(e.target);store()}});
+document.addEventListener('change',e=>{if(e.target.matches('#fbody select')){clearMarks(e.target);store()}});
+
+function route(){if(!ready)return;const m=location.hash.match(/^#ficha-(\d+)$/),n=m?+m[1]:0;if(n>=1&&n<=NF)ficha(n);else home()}
+window.addEventListener('hashchange',route);
+SM.start({onUser:u=>{S={name:u.name,f:SM.loadTomo(TOMO_ID).f};ready=true;route()}});
+}
+</script>
+</body>
+</html>

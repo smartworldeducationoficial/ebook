@@ -13,4 +13,10 @@ window.TOMOS=[
   temas:'Números hasta 100, sumas y restas, primeras multiplicaciones, geometría y medida.'},
  {id:'tomo5',num:5,area:'Matemáticas',edad:'8 años',grado:'3.er grado',fichas:28,archivo:'tomos/tomo5.html',color:'#312e81',acento:'#fbbf24',
   temas:'Números hasta 1000, multiplicación y división, fracciones, ángulos, perímetro y medidas.'},
+ {id:'tomo6',num:6,area:'Matemáticas',edad:'9 años',grado:'4.° grado',fichas:25,archivo:'tomos/tomo6.html',color:'#0b2545',acento:'#ff8a65',
+  temas:'Números hasta 100 000, operaciones, fracciones y decimales, geometría, medida, estadística y probabilidad.'},
+ {id:'tomo7',num:7,area:'Matemáticas',edad:'10 años',grado:'5.° grado',fichas:30,archivo:'tomos/tomo7.html',color:'#0b3b3c',acento:'#f5a524',
+  temas:'Números hasta los millones, potencias, divisibilidad, fracciones, decimales y porcentajes, proporcionalidad, ecuaciones, geometría y estadística.'},
+ {id:'tomo8',num:8,area:'Matemáticas',edad:'11 años',grado:'6.° grado',fichas:30,archivo:'tomos/tomo8.html',color:'#0b3037',acento:'#f2a33a',
+  temas:'Números grandes, potencias, fracciones, decimales y porcentajes, proporcionalidad, números enteros, geometría, medida, estadística y probabilidad.'},
 ];
