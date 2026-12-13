@@ -176,6 +176,7 @@ table.tb.full{max-width:none;min-width:420px}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="../comun/tomos.js"></script>
 <script src="../comun/smartmat.js"></script>
 <script>
 {
@@ -336,7 +337,7 @@ function home(){
  <div class="brand">Smart<b>Mat</b> Education</div>
  <div class="tomo">${TOMO.toUpperCase()}</div><h1>Matemáticas</h1>
  <p>Números grandes, potencias, divisibilidad, fracciones, decimales y porcentajes, proporcionalidad, enteros, geometría, medida, estadística y probabilidad.</p>
- <div class="who"><span class="tag">${EDAD} · 6.º grado</span><span class="sm-user">Hola, <b>${esc(S.name)}</b><a class="sm-outb" href="../index.html#tomos">← Mis tomos</a><button type="button" class="sm-outb" id="out">Cerrar sesión</button></span></div>
+ <div class="who"><span class="tag">${EDAD} · 6.º grado</span><span class="sm-user">Hola, <b>${esc(S.name)}</b><a class="sm-outb" href="../index.html#tomos">← Mis tomos</a>${pdfBoton(TOMO_ID)}<button type="button" class="sm-outb" id="out">Cerrar sesión</button></span></div>
  <div class="prog"><b>${done} de ${NF} fichas · ${ts} ★</b><div class="pbar"><i style="width:${done/NF*100}%"></i></div></div>
  </div></section>
  <div class="wrap"><div class="grid">${F.map((f,i)=>{const s=S.f[i+1]?.s||0;return `<button type="button" class="tile${s?' done':''}" data-go="${i+1}"><span class="num">${i+1}</span><span><b>${f.t}</b>${stars(s)}</span></button>`}).join('')}</div>
