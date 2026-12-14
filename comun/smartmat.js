@@ -97,9 +97,29 @@ SM.start=opts=>{
   if(isAdmin&&r===null)db.collection('usuarios').doc(user.uid).set({name:'Administrador',user:'admin'},{merge:true}).catch(()=>{});
   me=SM.user={uid:user.uid,user:un,name:(r&&r.name)||user.displayName||un,isAdmin};
   doc=SM.doc=r||{};
+  if(!isAdmin)marcarDia();
   opts.onUser(me);
  });
 };
+
+/* ---------- días seguidos ----------
+   En Firestore: usuarios/{uid}.dias = ['2026-12-11','2026-12-12',…] (los últimos 60 días con actividad) */
+const hoy=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function marcarDia(){
+ const d=hoy(),dias=Array.isArray(doc.dias)?doc.dias:[];if(dias.includes(d))return;
+ doc.dias=dias.concat(d).slice(-60);
+ db.collection('usuarios').doc(me.uid).set({dias:doc.dias},{merge:true}).catch(e=>console.warn('No se pudo guardar el día',e));
+}
+SM.racha=()=>{const dias=new Set((doc&&doc.dias)||[]);let n=0;const d=new Date();
+ if(!dias.has(hoy(d)))d.setDate(d.getDate()-1);
+ while(dias.has(hoy(d))){n++;d.setDate(d.getDate()-1)}return n};
+
+/* ---------- tema claro / oscuro (se recuerda en todas las páginas) ---------- */
+const TKEY='smartmat-tema';
+const aplicarTema=t=>{if(t)document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme};
+aplicarTema(lsGet(TKEY));
+SM.temaOscuro=()=>{const t=document.documentElement.dataset.theme;return t?t=='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+SM.cambiarTema=()=>{const t=SM.temaOscuro()?'light':'dark';lsSet(TKEY,t);aplicarTema(t);return t};
 
 /* ---------- cierre de sesión por inactividad ---------- */
 let lastAct=Date.now(),lastSaved=0;
