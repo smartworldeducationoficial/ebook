@@ -374,7 +374,7 @@ function home(){
  <div class="brand">Smart<b>Mat</b> Education</div>
  <h1>Matemáticas<br>Tomo 3</h1>
  <p>Números hasta el 20, sumas y restas con dibujos, figuras, patrones, el reloj y las monedas.</p>
- <div class="who"><span class="tag">6 años · 1.er grado</span><span class="sm-user">Hola, <b>${esc(S.name)}</b><a class="sm-outb" href="../index.html#tomos">← Mis tomos</a>${pdfBoton(TOMO_ID)}<button type="button" class="sm-outb" id="out">Cerrar sesión</button></span></div>
+ <div class="who"><span class="tag">6 años · 1.er grado</span><span class="sm-user">Hola, <b>${esc(S.name)}</b><a class="sm-outb" href="../index.html#area-mate">← Mis tomos</a>${pdfBoton(TOMO_ID)}<button type="button" class="sm-outb" id="out">Cerrar sesión</button></span></div>
  <div class="prog"><b>${S.name?esc(S.name)+': ':''}${done} de ${TOT} fichas · ${ts} ★</b><div class="pbar"><i style="width:${done/TOT*100}%"></i></div></div>
  </div></section>
  <div class="wrap"><div class="grid">${F.map((f,i)=>{const s=S.f[i+1]?.s||0;return `<button type="button" class="tile${s?' done':''}" data-go="${i+1}"><span class="ico">${f.i}<small>${i+1}</small></span><span><b>${f.t}</b>${stars(s)}</span></button>`}).join('')}</div>

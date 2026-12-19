@@ -381,7 +381,7 @@ function home(){
  <div class="brand">Smart<b>Mat</b> Education</div>
  <div class="tomo">${TOMO.toUpperCase()}</div><h1>Matemáticas</h1>
  <p>Números hasta 1000, multiplicación y división, fracciones, ángulos, perímetro y medidas.</p>
- <div class="who"><span class="tag">${EDAD} · 3.er grado</span><span class="sm-user">Hola, <b>${esc(S.name)}</b><a class="sm-outb" href="../index.html#tomos">← Mis tomos</a>${pdfBoton(TOMO_ID)}<button type="button" class="sm-outb" id="out">Cerrar sesión</button></span></div>
+ <div class="who"><span class="tag">${EDAD} · 3.er grado</span><span class="sm-user">Hola, <b>${esc(S.name)}</b><a class="sm-outb" href="../index.html#area-mate">← Mis tomos</a>${pdfBoton(TOMO_ID)}<button type="button" class="sm-outb" id="out">Cerrar sesión</button></span></div>
  <div class="prog"><b>${done} de ${NF} fichas · ${ts} ★</b><div class="pbar"><i style="width:${done/NF*100}%"></i></div></div>
  </div></section>
  <div class="wrap"><div class="grid">${F.map((f,i)=>{const s=S.f[i+1]?.s||0;return `<button type="button" class="tile${s?' done':''}" data-go="${i+1}"><span class="num">${i+1}</span><span><b>${f.t}</b>${stars(s)}</span></button>`}).join('')}</div>

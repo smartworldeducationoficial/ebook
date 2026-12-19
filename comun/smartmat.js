@@ -35,7 +35,15 @@ SM.progreso=(r,id)=>{
  return null;
 };
 SM.fichas=(r,id)=>{const p=SM.progreso(r,id);try{return p?JSON.parse(p.data||'{}'):{}}catch(e){return {}}};
-SM.resumen=f=>({hechas:Object.values(f).filter(x=>x&&x.s).length,estrellas:Object.values(f).reduce((s,x)=>s+((x&&x.s)||0),0)});
+SM.resumen=f=>({hechas:Object.values(f).filter(x=>x&&x.s).length,estrellas:Object.values(f).reduce((s,x)=>s+((x&&(x.e||x.s))||0),0)});   // e: total de estrellas cuando una unidad tiene varias prácticas (inglés)
+
+/* ---------- áreas disponibles ----------
+   En Firestore: usuarios/{uid}.areas = {mate:true, ingles:false}. Las cambia el administrador.
+   Si un estudiante no tiene el dato, vale el campo «abierta» de AREAS (comun/tomos.js). */
+SM.areaAbierta=(r,id)=>{const v=r&&r.areas&&r.areas[id];return v!=null?!!v:!!(AREAS.find(a=>a.id==id)||{}).abierta};
+SM.puede=id=>me.isAdmin||SM.areaAbierta(doc,id);
+// el tomo de la página actual (null en la portada)
+const tomoActual=()=>{const p=location.pathname.replace(/\.html$/,'');return TOMOS.find(t=>p.endsWith('/'+t.archivo.replace(/\.html$/,'')))};
 
 const cacheKey=id=>'smartmat-'+id+'-v1:'+me.uid;
 function push(id,o){
@@ -96,7 +104,11 @@ SM.start=opts=>{
   if(!isAdmin&&r&&r.bloqueado)return SM.logout('Tu cuenta está bloqueada. Pide ayuda a tu maestro o maestra.');
   if(isAdmin&&r===null)db.collection('usuarios').doc(user.uid).set({name:'Administrador',user:'admin'},{merge:true}).catch(()=>{});
   me=SM.user={uid:user.uid,user:un,name:(r&&r.name)||user.displayName||un,isAdmin};
-  doc=SM.doc=r||{};
+  const ak='smartmat-areas:'+user.uid;
+  if(r)lsSet(ak,r.areas||{});
+  doc=SM.doc=r||{areas:lsGet(ak)||{}};                                   // sin internet: los últimos permisos conocidos
+  const ta=tomoActual();
+  if(ta&&!SM.puede(ta.area))return location.replace('../index.html#tomos');  // área bloqueada
   if(!isAdmin)marcarDia();
   opts.onUser(me);
  });
