@@ -43,6 +43,9 @@ window.TOMOS=[
  {id:'ingles4',num:4,area:'ingles',edad:'7 años',grado:'2.° grado',fichas:27,unidad:'Unidad',unidades:'unidades',ancla:'unit-',archivo:'tomos/ingles4.html',pdf:'',color:'#0f766e',
   temas:'Saludos, abecedario, números, colores, familia, animales, comida y más.',
   titulos:['Hello!','My name is…','The alphabet','First letters','Numbers 1 to 10','Numbers 11 to 20','Colors','Shapes','My classroom','Classroom commands','My family','My body','Feelings','Pets and farm animals','Wild animals','Food','Clothes','Toys','My house','In, on, under','Days of the week','The weather','I can…','My day','One and many','Let\'s read!','Final English challenge']},
+ {id:'ingles5',num:5,area:'ingles',edad:'8 años',grado:'3.er grado',fichas:30,unidad:'Unidad',unidades:'unidades',ancla:'unit-',archivo:'tomos/ingles5.html',pdf:'',color:'#0369a1',
+  temas:'La hora, los meses, la rutina, profesiones, la ciudad, deportes y el pasado.',
+  titulos:['Nice to meet you!','How do you spell it?','Numbers 20 to 100','Months and ordinals','Seasons and weather','What time is it?','My daily routine','School subjects','Jobs','Places in town','Where is it?','Transport','Sports and hobbies','Opposites','Describing people','Animal habitats','Healthy food','At the shop','There is / There are','What are you wearing?','What are you doing?','Have got / Has got','My, your, his, her','Question words','Can and can\'t: rules','Always, sometimes, never','Yesterday: was / were','Let\'s read: At the zoo','Let\'s write: My best friend','Final English challenge']},
 ];
 
 /* Botón «Descargar PDF» que se muestra en la portada de cada tomo */
